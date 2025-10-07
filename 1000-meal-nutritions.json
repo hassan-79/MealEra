@@ -1,0 +1,944 @@
+[
+  {
+    "meal_name": "Grilled Chicken Salad",
+    "calories": 350,
+    "protein_g": 40,
+    "carbs_g": 10,
+    "fats_g": 18
+  },
+  {
+    "meal_name": "Salmon with Quinoa",
+    "calories": 450,
+    "protein_g": 35,
+    "carbs_g": 30,
+    "fats_g": 20
+  },
+  {
+    "meal_name": "Lentil Soup",
+    "calories": 250,
+    "protein_g": 15,
+    "carbs_g": 40,
+    "fats_g": 5
+  },
+  {
+    "meal_name": "Beef Stir-Fry",
+    "calories": 400,
+    "protein_g": 30,
+    "carbs_g": 25,
+    "fats_g": 20
+  },
+  {
+    "meal_name": "Greek Yogurt with Berries",
+    "calories": 200,
+    "protein_g": 20,
+    "carbs_g": 15,
+    "fats_g": 8
+  },
+  {
+    "meal_name": "Oatmeal with Almonds",
+    "calories": 300,
+    "protein_g": 10,
+    "carbs_g": 50,
+    "fats_g": 9
+  },
+  {
+    "meal_name": "Tuna Salad Sandwich",
+    "calories": 380,
+    "protein_g": 25,
+    "carbs_g": 30,
+    "fats_g": 15
+  },
+  {
+    "meal_name": "Spaghetti Bolognese",
+    "calories": 550,
+    "protein_g": 28,
+    "carbs_g": 60,
+    "fats_g": 22
+  },
+  {
+    "meal_name": "Chicken Curry with Rice",
+    "calories": 500,
+    "protein_g": 32,
+    "carbs_g": 55,
+    "fats_g": 18
+  },
+  {
+    "meal_name": "Vegetable Omelette",
+    "calories": 300,
+    "protein_g": 20,
+    "carbs_g": 8,
+    "fats_g": 22
+  },
+  {
+    "meal_name": "Caesar Salad",
+    "calories": 400,
+    "protein_g": 10,
+    "carbs_g": 15,
+    "fats_g": 35
+  },
+  {
+    "meal_name": "Margherita Pizza",
+    "calories": 600,
+    "protein_g": 25,
+    "carbs_g": 70,
+    "fats_g": 25
+  },
+  {
+    "meal_name": "Fish and Chips",
+    "calories": 800,
+    "protein_g": 30,
+    "carbs_g": 80,
+    "fats_g": 40
+  },
+  {
+    "meal_name": "Pancakes with Maple Syrup",
+    "calories": 450,
+    "protein_g": 8,
+    "carbs_g": 80,
+    "fats_g": 10
+  },
+  {
+    "meal_name": "Avocado Toast",
+    "calories": 280,
+    "protein_g": 8,
+    "carbs_g": 25,
+    "fats_g": 18
+  },
+  {
+    "meal_name": "Hummus with Pita Bread",
+    "calories": 320,
+    "protein_g": 10,
+    "carbs_g": 40,
+    "fats_g": 14
+  },
+  {
+    "meal_name": "Black Bean Burger",
+    "calories": 420,
+    "protein_g": 20,
+    "carbs_g": 45,
+    "fats_g": 18
+  },
+  {
+    "meal_name": "Shrimp Scampi",
+    "calories": 480,
+    "protein_g": 25,
+    "carbs_g": 50,
+    "fats_g": 20
+  },
+  {
+    "meal_name": "Caprese Salad",
+    "calories": 250,
+    "protein_g": 10,
+    "carbs_g": 8,
+    "fats_g": 20
+  },
+  {
+    "meal_name": "Chicken Noodle Soup",
+    "calories": 220,
+    "protein_g": 15,
+    "carbs_g": 25,
+    "fats_g": 6
+  },
+  {
+    "meal_name": "Pad Thai",
+    "calories": 550,
+    "protein_g": 20,
+    "carbs_g": 70,
+    "fats_g": 22
+  },
+  {
+    "meal_name": "Sushi (8 pieces)",
+    "calories": 350,
+    "protein_g": 15,
+    "carbs_g": 50,
+    "fats_g": 8
+  },
+  {
+    "meal_name": "Falafel Wrap",
+    "calories": 450,
+    "protein_g": 15,
+    "carbs_g": 55,
+    "fats_g": 20
+  },
+  {
+    "meal_name": "Miso Soup",
+    "calories": 80,
+    "protein_g": 5,
+    "carbs_g": 8,
+    "fats_g": 3
+  },
+  {
+    "meal_name": "Edamame",
+    "calories": 120,
+    "protein_g": 10,
+    "carbs_g": 10,
+    "fats_g": 5
+  },
+  {
+    "meal_name": "Cottage Cheese with Pineapple",
+    "calories": 180,
+    "protein_g": 25,
+    "carbs_g": 10,
+    "fats_g": 4
+  },
+  {
+    "meal_name": "Protein Shake (Whey)",
+    "calories": 250,
+    "protein_g": 30,
+    "carbs_g": 10,
+    "fats_g": 8
+  },
+  {
+    "meal_name": "Apple with Peanut Butter",
+    "calories": 280,
+    "protein_g": 8,
+    "carbs_g": 30,
+    "fats_g": 16
+  },
+  {
+    "meal_name": "Hard Boiled Egg",
+    "calories": 78,
+    "protein_g": 6,
+    "carbs_g": 1,
+    "fats_g": 5
+  },
+  {
+    "meal_name": "Turkey Sandwich",
+    "calories": 350,
+    "protein_g": 30,
+    "carbs_g": 30,
+    "fats_g": 12
+  },
+  {
+    "meal_name": "Clam Chowder",
+    "calories": 300,
+    "protein_g": 10,
+    "carbs_g": 25,
+    "fats_g": 18
+  },
+  {
+    "meal_name": "Baked Potato with Sour Cream",
+    "calories": 250,
+    "protein_g": 5,
+    "carbs_g": 40,
+    "fats_g": 8
+  },
+  {
+    "meal_name": "Macaroni and Cheese",
+    "calories": 450,
+    "protein_g": 15,
+    "carbs_g": 50,
+    "fats_g": 22
+  },
+  {
+    "meal_name": "Chicken Alfredo",
+    "calories": 650,
+    "protein_g": 35,
+    "carbs_g": 50,
+    "fats_g": 35
+  },
+  {
+    "meal_name": "Lasagna",
+    "calories": 500,
+    "protein_g": 25,
+    "carbs_g": 45,
+    "fats_g": 25
+  },
+  {
+    "meal_name": "Shepherd's Pie",
+    "calories": 480,
+    "protein_g": 22,
+    "carbs_g": 40,
+    "fats_g": 25
+  },
+  {
+    "meal_name": "French Toast",
+    "calories": 380,
+    "protein_g": 12,
+    "carbs_g": 50,
+    "fats_g": 15
+  },
+  {
+    "meal_name": "Waffles with Whipped Cream",
+    "calories": 420,
+    "protein_g": 8,
+    "carbs_g": 60,
+    "fats_g": 18
+  },
+  {
+    "meal_name": "Chocolate Chip Cookie",
+    "calories": 150,
+    "protein_g": 2,
+    "carbs_g": 20,
+    "fats_g": 8
+  },
+  {
+    "meal_name": "Brownie",
+    "calories": 200,
+    "protein_g": 3,
+    "carbs_g": 25,
+    "fats_g": 12
+  },
+  {
+    "meal_name": "Ice Cream (1 scoop)",
+    "calories": 180,
+    "protein_g": 3,
+    "carbs_g": 20,
+    "fats_g": 10
+  },
+  {
+    "meal_name": "Cheeseburger",
+    "calories": 550,
+    "protein_g": 30,
+    "carbs_g": 40,
+    "fats_g": 30
+  },
+  {
+    "meal_name": "Hot Dog",
+    "calories": 300,
+    "protein_g": 10,
+    "carbs_g": 25,
+    "fats_g": 18
+  },
+  {
+    "meal_name": "French Fries (medium)",
+    "calories": 380,
+    "protein_g": 4,
+    "carbs_g": 50,
+    "fats_g": 18
+  },
+  {
+    "meal_name": "Onion Rings",
+    "calories": 350,
+    "protein_g": 4,
+    "carbs_g": 40,
+    "fats_g": 20
+  },
+  {
+    "meal_name": "Mozzarella Sticks",
+    "calories": 320,
+    "protein_g": 15,
+    "carbs_g": 20,
+    "fats_g": 20
+  },
+  {
+    "meal_name": "Nachos with Cheese",
+    "calories": 450,
+    "protein_g": 12,
+    "carbs_g": 40,
+    "fats_g": 28
+  },
+  {
+    "meal_name": "Taco (Beef)",
+    "calories": 220,
+    "protein_g": 12,
+    "carbs_g": 15,
+    "fats_g": 12
+  },
+  {
+    "meal_name": "Burrito (Bean and Cheese)",
+    "calories": 400,
+    "protein_g": 15,
+    "carbs_g": 50,
+    "fats_g": 15
+  },
+  {
+    "meal_name": "Quesadilla (Cheese)",
+    "calories": 350,
+    "protein_g": 15,
+    "carbs_g": 30,
+    "fats_g": 18
+  },
+  {
+    "meal_name": "Pho (Beef)",
+    "calories": 450,
+    "protein_g": 25,
+    "carbs_g": 50,
+    "fats_g": 15
+  },
+  {
+    "meal_name": "Ramen (Pork)",
+    "calories": 500,
+    "protein_g": 20,
+    "carbs_g": 60,
+    "fats_g": 20
+  },
+  {
+    "meal_name": "Bibimbap",
+    "calories": 550,
+    "protein_g": 20,
+    "carbs_g": 70,
+    "fats_g": 20
+  },
+  {
+    "meal_name": "Kimchi Fried Rice",
+    "calories": 480,
+    "protein_g": 15,
+    "carbs_g": 60,
+    "fats_g": 20
+  },
+  {
+    "meal_name": "Gyoza (Pork, 6 pieces)",
+    "calories": 250,
+    "protein_g": 10,
+    "carbs_g": 25,
+    "fats_g": 12
+  },
+  {
+    "meal_name": "Spring Rolls (Vegetable, 2 rolls)",
+    "calories": 180,
+    "protein_g": 4,
+    "carbs_g": 25,
+    "fats_g": 8
+  },
+  {
+    "meal_name": "Samosa (Vegetable)",
+    "calories": 250,
+    "protein_g": 5,
+    "carbs_g": 30,
+    "fats_g": 12
+  },
+  {
+    "meal_name": "Butter Chicken",
+    "calories": 450,
+    "protein_g": 25,
+    "carbs_g": 15,
+    "fats_g": 30
+  },
+  {
+    "meal_name": "Naan Bread",
+    "calories": 280,
+    "protein_g": 8,
+    "carbs_g": 45,
+    "fats_g": 8
+  },
+  {
+    "meal_name": "Dal Makhani",
+    "calories": 350,
+    "protein_g": 12,
+    "carbs_g": 40,
+    "fats_g": 15
+  },
+  {
+    "meal_name": "Biryani (Chicken)",
+    "calories": 550,
+    "protein_g": 25,
+    "carbs_g": 60,
+    "fats_g": 20
+  },
+  {
+    "meal_name": "Croissant",
+    "calories": 230,
+    "protein_g": 4,
+    "carbs_g": 25,
+    "fats_g": 12
+  },
+  {
+    "meal_name": "Muffin (Blueberry)",
+    "calories": 300,
+    "protein_g": 4,
+    "carbs_g": 40,
+    "fats_g": 15
+  },
+  {
+    "meal_name": "Bagel with Cream Cheese",
+    "calories": 350,
+    "protein_g": 10,
+    "carbs_g": 50,
+    "fats_g": 12
+  },
+  {
+    "meal_name": "Donut (Glazed)",
+    "calories": 250,
+    "protein_g": 3,
+    "carbs_g": 30,
+    "fats_g": 14
+  },
+  {
+    "meal_name": "Granola Bar",
+    "calories": 180,
+    "protein_g": 4,
+    "carbs_g": 25,
+    "fats_g": 8
+  },
+  {
+    "meal_name": "Popcorn (buttered)",
+    "calories": 150,
+    "protein_g": 2,
+    "carbs_g": 15,
+    "fats_g": 10
+  },
+  {
+    "meal_name": "Pretzels",
+    "calories": 110,
+    "protein_g": 3,
+    "carbs_g": 23,
+    "fats_g": 1
+  },
+  {
+    "meal_name": "Potato Chips (1 oz)",
+    "calories": 160,
+    "protein_g": 2,
+    "carbs_g": 15,
+    "fats_g": 10
+  },
+  {
+    "meal_name": "Salsa with Tortilla Chips",
+    "calories": 250,
+    "protein_g": 4,
+    "carbs_g": 30,
+    "fats_g": 12
+  },
+  {
+    "meal_name": "Guacamole with Tortilla Chips",
+    "calories": 300,
+    "protein_g": 4,
+    "carbs_g": 25,
+    "fats_g": 20
+  },
+  {
+    "meal_name": "Spinach Artichoke Dip with Crackers",
+    "calories": 350,
+    "protein_g": 8,
+    "carbs_g": 20,
+    "fats_g": 25
+  },
+  {
+    "meal_name": "Cobb Salad",
+    "calories": 500,
+    "protein_g": 30,
+    "carbs_g": 10,
+    "fats_g": 40
+  },
+  {
+    "meal_name": "Waldorf Salad",
+    "calories": 350,
+    "protein_g": 5,
+    "carbs_g": 25,
+    "fats_g": 25
+  },
+  {
+    "meal_name": "Potato Salad",
+    "calories": 300,
+    "protein_g": 4,
+    "carbs_g": 30,
+    "fats_g": 18
+  },
+  {
+    "meal_name": "Coleslaw",
+    "calories": 150,
+    "protein_g": 1,
+    "carbs_g": 15,
+    "fats_g": 10
+  },
+  {
+    "meal_name": "Tomato Soup",
+    "calories": 150,
+    "protein_g": 3,
+    "carbs_g": 20,
+    "fats_g": 6
+  },
+  {
+    "meal_name": "Split Pea Soup",
+    "calories": 220,
+    "protein_g": 12,
+    "carbs_g": 35,
+    "fats_g": 4
+  },
+  {
+    "meal_name": "Minestrone Soup",
+    "calories": 180,
+    "protein_g": 8,
+    "carbs_g": 30,
+    "fats_g": 3
+  },
+  {
+    "meal_name": "Beef Stew",
+    "calories": 400,
+    "protein_g": 25,
+    "carbs_g": 20,
+    "fats_g": 22
+  },
+  {
+    "meal_name": "Chili con Carne",
+    "calories": 450,
+    "protein_g": 20,
+    "carbs_g": 30,
+    "fats_g": 25
+  },
+  {
+    "meal_name": "Pot Roast",
+    "calories": 480,
+    "protein_g": 35,
+    "carbs_g": 15,
+    "fats_g": 30
+  },
+  {
+    "meal_name": "Meatloaf",
+    "calories": 350,
+    "protein_g": 20,
+    "carbs_g": 15,
+    "fats_g": 22
+  },
+  {
+    "meal_name": "Fish Tacos (2)",
+    "calories": 400,
+    "protein_g": 20,
+    "carbs_g": 30,
+    "fats_g": 20
+  },
+  {
+    "meal_name": "Ceviche",
+    "calories": 200,
+    "protein_g": 20,
+    "carbs_g": 15,
+    "fats_g": 8
+  },
+  {
+    "meal_name": "Crab Cakes (2)",
+    "calories": 350,
+    "protein_g": 20,
+    "carbs_g": 15,
+    "fats_g": 22
+  },
+  {
+    "meal_name": "Lobster Bisque",
+    "calories": 380,
+    "protein_g": 10,
+    "carbs_g": 15,
+    "fats_g": 30
+  },
+  {
+    "meal_name": "Scallops (seared, 4 oz)",
+    "calories": 150,
+    "protein_g": 20,
+    "carbs_g": 5,
+    "fats_g": 5
+  },
+  {
+    "meal_name": "Mussels in White Wine Sauce",
+    "calories": 300,
+    "protein_g": 25,
+    "carbs_g": 15,
+    "fats_g": 15
+  },
+  {
+    "meal_name": "Oysters (raw, 6)",
+    "calories": 50,
+    "protein_g": 5,
+    "carbs_g": 2,
+    "fats_g": 2
+  },
+  {
+    "meal_name": "Paella",
+    "calories": 550,
+    "protein_g": 25,
+    "carbs_g": 60,
+    "fats_g": 20
+  },
+  {
+    "meal_name": "Jambalaya",
+    "calories": 480,
+    "protein_g": 20,
+    "carbs_g": 50,
+    "fats_g": 20
+  },
+  {
+    "meal_name": "Gumbo",
+    "calories": 400,
+    "protein_g": 18,
+    "carbs_g": 30,
+    "fats_g": 22
+  },
+  {
+    "meal_name": "Risotto (Mushroom)",
+    "calories": 420,
+    "protein_g": 10,
+    "carbs_g": 50,
+    "fats_g": 20
+  },
+  {
+    "meal_name": "Polenta with Parmesan",
+    "calories": 280,
+    "protein_g": 8,
+    "carbs_g": 30,
+    "fats_g": 13
+  },
+  {
+    "meal_name": "Ratatouille",
+    "calories": 180,
+    "protein_g": 5,
+    "carbs_g": 20,
+    "fats_g": 9
+  },
+  {
+    "meal_name": "Bruschetta",
+    "calories": 150,
+    "protein_g": 4,
+    "carbs_g": 18,
+    "fats_g": 7
+  },
+  {
+    "meal_name": "Stuffed Bell Peppers",
+    "calories": 350,
+    "protein_g": 15,
+    "carbs_g": 30,
+    "fats_g": 18
+  },
+  {
+    "meal_name": "Eggplant Parmesan",
+    "calories": 450,
+    "protein_g": 15,
+    "carbs_g": 30,
+    "fats_g": 28
+  },
+  {
+    "meal_name": "Zucchini Noodles with Pesto",
+    "calories": 300,
+    "protein_g": 8,
+    "carbs_g": 15,
+    "fats_g": 25
+  },
+  {
+    "meal_name": "Cauliflower Pizza",
+    "calories": 400,
+    "protein_g": 18,
+    "carbs_g": 20,
+    "fats_g": 28
+  },
+  {
+    "meal_name": "Kale Chips",
+    "calories": 120,
+    "protein_g": 4,
+    "carbs_g": 10,
+    "fats_g": 8
+  },
+  {
+    "meal_name": "Sweet Potato Fries",
+    "calories": 250,
+    "protein_g": 3,
+    "carbs_g": 35,
+    "fats_g": 12
+  },
+  {
+    "meal_name": "Quinoa Salad",
+    "calories": 300,
+    "protein_g": 12,
+    "carbs_g": 40,
+    "fats_g": 10
+  },
+  {
+    "meal_name": "Tabouli Salad",
+    "calories": 200,
+    "protein_g": 5,
+    "carbs_g": 25,
+    "fats_g": 10
+  },
+  {
+    "meal_name": "Fattoush Salad",
+    "calories": 250,
+    "protein_g": 5,
+    "carbs_g": 20,
+    "fats_g": 18
+  },
+  {
+    "meal_name": "Shakshuka",
+    "calories": 300,
+    "protein_g": 15,
+    "carbs_g": 20,
+    "fats_g": 18
+  },
+  {
+    "meal_name": "Menemen",
+    "calories": 280,
+    "protein_g": 12,
+    "carbs_g": 15,
+    "fats_g": 20
+  },
+  {
+    "meal_name": "Turkish Delight (1 piece)",
+    "calories": 50,
+    "protein_g": 0,
+    "carbs_g": 12,
+    "fats_g": 0
+  },
+  {
+    "meal_name": "Baklava (1 piece)",
+    "calories": 250,
+    "protein_g": 3,
+    "carbs_g": 30,
+    "fats_g": 15
+  },
+  {
+    "meal_name": "Tiramisu",
+    "calories": 450,
+    "protein_g": 8,
+    "carbs_g": 40,
+    "fats_g": 28
+  },
+  {
+    "meal_name": "Creme Brulee",
+    "calories": 350,
+    "protein_g": 5,
+    "carbs_g": 30,
+    "fats_g": 22
+  },
+  {
+    "meal_name": "Cheesecake",
+    "calories": 400,
+    "protein_g": 6,
+    "carbs_g": 30,
+    "fats_g": 28
+  },
+  {
+    "meal_name": "Apple Pie",
+    "calories": 350,
+    "protein_g": 3,
+    "carbs_g": 45,
+    "fats_g": 18
+  },
+  {
+    "meal_name": "Pumpkin Pie",
+    "calories": 320,
+    "protein_g": 5,
+    "carbs_g": 40,
+    "fats_g": 16
+  },
+  {
+    "meal_name": "Pecan Pie",
+    "calories": 500,
+    "protein_g": 5,
+    "carbs_g": 60,
+    "fats_g": 28
+  },
+  {
+    "meal_name": "Key Lime Pie",
+    "calories": 380,
+    "protein_g": 5,
+    "carbs_g": 50,
+    "fats_g": 18
+  },
+  {
+    "meal_name": "Lemon Meringue Pie",
+    "calories": 350,
+    "protein_g": 4,
+    "carbs_g": 50,
+    "fats_g": 15
+  },
+  {
+    "meal_name": "Chocolate Lava Cake",
+    "calories": 400,
+    "protein_g": 5,
+    "carbs_g": 40,
+    "fats_g": 25
+  },
+  {
+    "meal_name": "Red Velvet Cake",
+    "calories": 380,
+    "protein_g": 4,
+    "carbs_g": 50,
+    "fats_g": 18
+  },
+  {
+    "meal_name": "Carrot Cake",
+    "calories": 400,
+    "protein_g": 5,
+    "carbs_g": 45,
+    "fats_g": 22
+  },
+  {
+    "meal_name": "Angel Food Cake",
+    "calories": 150,
+    "protein_g": 4,
+    "carbs_g": 30,
+    "fats_g": 1
+  },
+  {
+    "meal_name": "Sponge Cake",
+    "calories": 220,
+    "protein_g": 4,
+    "carbs_g": 30,
+    "fats_g": 10
+  },
+  {
+    "meal_name": "Fruit Tart",
+    "calories": 300,
+    "protein_g": 3,
+    "carbs_g": 35,
+    "fats_g": 16
+  },
+  {
+    "meal_name": "Smoothie (Fruit)",
+    "calories": 250,
+    "protein_g": 3,
+    "carbs_g": 50,
+    "fats_g": 4
+  },
+  {
+    "meal_name": "Green Smoothie (Kale, Spinach)",
+    "calories": 180,
+    "protein_g": 5,
+    "carbs_g": 30,
+    "fats_g": 4
+  },
+  {
+    "meal_name": "Milkshake (Vanilla)",
+    "calories": 400,
+    "protein_g": 8,
+    "carbs_g": 50,
+    "fats_g": 20
+  },
+  {
+    "meal_name": "Iced Coffee",
+    "calories": 100,
+    "protein_g": 1,
+    "carbs_g": 15,
+    "fats_g": 4
+  },
+  {
+    "meal_name": "Latte",
+    "calories": 150,
+    "protein_g": 8,
+    "carbs_g": 12,
+    "fats_g": 8
+  },
+  {
+    "meal_name": "Cappuccino",
+    "calories": 120,
+    "protein_g": 6,
+    "carbs_g": 10,
+    "fats_g": 6
+  },
+  {
+    "meal_name": "Mocha",
+    "calories": 250,
+    "protein_g": 6,
+    "carbs_g": 30,
+    "fats_g": 12
+  },
+  {
+    "meal_name": "Hot Chocolate",
+    "calories": 200,
+    "protein_g": 4,
+    "carbs_g": 30,
+    "fats_g": 8
+  },
+  {
+    "meal_name": "Green Tea",
+    "calories": 0,
+    "protein_g": 0,
+    "carbs_g": 0,
+    "fats_g": 0
+  },
+  {
+    "meal_name": "Black Coffee",
+    "calories": 5,
+    "protein_g": 0,
+    "carbs_g": 1,
+    "fats_g": 0
+  }
+]
+
+
+
+

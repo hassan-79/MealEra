@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About MealEra</title>
+    <link rel="icon" href="LOGO.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="about.css">
+    <link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+            if (!loggedInUser) {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+    <header class="main-header">
+        <a href="home.html" class="logo">MealEra</a>
+        <button class="nav-toggle" aria-label="Toggle navigation">
+            <span class="hamburger"></span>
+        </button>
+        <div class="header-nav-container">
+            <nav>
+                <ul id="nav-links" class="nav-links"></ul>
+            </nav>
+            <div id="user-session">
+                <a href="index.html" class="cta-button">Login</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="hero-section">
+            <h1>Our Mission: A World with Less Waste </h1>
+            <p>We believe that small changes in our daily habits can lead to a massive positive impact on our planet and our wallets.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Our Story </h2>
+            <p>MealEra began with a simple observation: so much perfectly good food goes to waste simply because it's forgotten. As students, we saw it in our own homes and with our friends. We knew there had to be a better way. We envisioned a tool that was not only practical but also fun and rewarding to use. That's how MealEra was born—from a passion to combine technology with a purpose. Our goal is to make food waste reduction an easy, intuitive, and engaging part of everyone's daily life, turning a global problem into a personal victory.</p>
+        </section>
+
+        <section class="content-section">
+            <h2>Meet the Co-Founders </h2>
+            <div class="founders-container">
+                <div class="founder-card">
+                    <img src="hassanpf.jpeg" alt="Hassan Ahmad Khan" class="founder-photo">
+                    <h3>Hassan Ahmad Khan</h3>
+                    <p class="title">Co-Founder & Lead Developer</p>
+                    <div class="social-links">
+                        <a href="#" title="LinkedIn"></a>
+                        <a href="#" title="GitHub"></a>
+                        <a href="#" title="Twitter / X"></a>
+                    </div>
+                </div>
+                <div class="founder-card">
+                    <img src="owner pic.jpg" alt="Sayyeda Hadia" class="founder-photo">
+                    <h3>Sayyeda Hadia</h3>
+                    <p class="title">Co-Founder & UI/UX Designer</p>
+                    <div class="social-links">
+                        <a href="#" title="LinkedIn"></a>
+                        <a href="#" title="Behance"></a>
+                        <a href="#" title="Twitter / X"></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+   <footer class="footer">
+      &copy; <span id="current-year-footer">2025</span> MealEra | Designed by Hassan Ahmad Khan And Sayyeda Hadia
+  </footer>
+
+    <script src="navbar.js"></script>
+</body>
+</html>

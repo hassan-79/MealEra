@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutrition</title>
+  <link rel="icon" href="LOGO.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="nutrition.css">
+  <link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+            if (!loggedInUser) {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+    <header class="main-header">
+        <a href="home.html" class="logo">MealEra</a>
+        <button class="nav-toggle" aria-label="Toggle navigation">
+            <span class="hamburger"></span>
+        </button>
+        <div class="header-nav-container">
+            <nav>
+                <ul id="nav-links" class="nav-links"></ul>
+            </nav>
+            <div id="user-session">
+                <a href="index.html" class="cta-button">Login</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="nutri-box">
+            <span class="title">Nutrition</span>
+            <div class="form-container">
+                <form id="mealForm" autocomplete="off">
+                    <input type="text" placeholder="Search Food Name" required>
+                    <input type="number" id="quantityInput" placeholder="Quantity (e.g., 100g, 1 serving, 1 piece)" min="0.1" step="0.1" required>
+                    <div id="nutrition-suggestions"></div>
+                    <button type="submit">Check</button>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div id="nutritionResult"></div>
+
+    <script src="nutrition.js"></script>
+    <script src="navbar.js"></script>
+    <footer class="footer">
+      &copy; <span id="current-year-footer">2025</span> MealEra | Designed by Hassan Ahmad Khan And Sayyeda Hadia
+  </footer>
+</body>
+</html>

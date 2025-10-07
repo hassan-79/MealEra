@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MealEra - Home</title>
+    <link rel="icon" href="LOGO.svg" type="image/svg+xml">
+<link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+            if (!loggedInUser) {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+        <header class="main-header">
+        <a href="home.html" class="logo">MealEra</a>
+        <button class="nav-toggle" aria-label="Toggle navigation">
+            <span class="hamburger"></span>
+        </button>
+        <div class="header-nav-container">
+            <nav>
+                <ul id="nav-links" class="nav-links"></ul>
+            </nav>
+            <div id="user-session">
+                <a href="index.html" class="cta-button">Login</a>
+            </div> 
+        </div>
+    </header>
+
+    <div class="header-placeholder"></div>
+
+    <main class="container"> 
+        
+        <section class="welcome-section">
+            <h2>
+                Welcome to <span class="animated-gradient-text">MealEra!</span> 
+            </h2>
+            <p>
+                Track your food, reduce waste, and earn points while doing it. 
+            </p>
+        </section>
+
+        <div class="feature-section" id="wel-box">
+            <p>Welcome to MealEra! We're excited to have you join our community dedicated to making a positive impact. <br><br>
+            MealEra is your smart partner for reducing food waste. Effortlessly track your groceries, get timely alerts before they expire, and transform your kitchen habits for the better. But it's not just about tracking—it's about having fun! Earn points for every meal you save from the bin and climb the community leaderboard in a friendly competition. <br><br>
+            Get BMI-based diet plans, connect with NGOs for food donations, and save time with a smart grocery checklist.
+            With MealEra, you'll save money, help the environment, and build sustainable habits that last. Let's get started and make a difference, one meal at a time! </p>
+            <div class="welcome-buttons">
+                <a href="Features.html" class="btn btn-features">Features </a>
+                <a href="about.html" class="btn btn-about">About Us </a>
+            </div>
+        </div>
+
+        <div class="feature-section" id="features">
+            <h2>Add Meal </h2>
+            <p>The "Add Meal" feature is designed for simplicity and efficiency, allowing you to quickly log new food items into your inventory. The intuitive form lets you specify the item's name and its expiry date, ensuring you never forget when a product needs to be used. A standout function of this feature is its intelligent expiry date suggestion system; if you are unsure of the exact date, our smart system can analyze the food item and predict a plausible expiry date for you. This functionality removes the guesswork and makes the process of tracking your food seamless, helping you stay organized and prevent waste before it happens. </p>
+            <a href="add.html" class="learn-more-btn">Learn More &rarr;</a>
+        </div>
+
+        <div class="feature-section">
+            <h2>Your Meals (List) </h2>
+            <p>The 'Your Meals' page serves as your personal digital pantry. It provides an organized view of all the food items you're tracking, including your manually added groceries and AI-generated diet plan items. Color-coded indicators quickly highlight expiring foods, helping you prioritize consumption and reduce waste.</p>
+            <a href="list.html" class="learn-more-btn">Learn More &rarr;</a>
+        </div>
+
+        <div class="feature-section">
+            <h2>Nutrition </h2>
+            <p>The Nutrition feature serves as a valuable educational tool within MealEra, empowering you to make more informed dietary choices. If you are curious about the contents of your food, this built-in database offers instant access to detailed nutritional information for a wide variety of items. You can quickly look up key data such as calorie counts, protein content, and other essential metrics. This utility is designed to support your health and wellness goals by providing the knowledge you need to better understand the food you eat, making MealEra not just a tool for waste reduction, but also a companion for a healthier lifestyle. </p>
+            <a href="nutrition.html" class="learn-more-btn">Learn More &rarr;</a>
+        </div>
+
+        <div class="feature-section">
+            <h2>AI BMI & Diet Plan</h2>
+            <p>Our AI BMI & Diet Plan feature allows you to calculate your Body Mass Index and receive a personalized diet plan generated by AI. Simply enter your height and weight, and let our AI provide you with suitable meal suggestions to help you achieve your health goals.</p>
+            <a href="ai-bmi.html" class="learn-more-btn">Learn More &rarr;</a>
+        </div>
+
+        <div class="feature-section">
+            <h2>Leaderboard </h2>
+            <p>The Leaderboard introduces a fun and competitive element to the experience of saving food. This feature gamifies the process by allowing you to see how your efforts stack up against friends and other MealEra users. Your rank is determined by the number of points you earn, which are awarded for saving food from going to waste. By turning the task into a friendly competition, the leaderboard fosters a sense of community and provides powerful motivation to stay engaged. It encourages consistent participation as you watch your name climb the ranks, making the positive habit of reducing food waste both rewarding and enjoyable. </p>
+            <a href="leaderboard.html" class="learn-more-btn">Learn More &rarr;</a>
+        </div>
+        
+        <div class="feature-section">
+            <h2>Earn Points </h2>
+            <p>The "Earn Points" system is the core of MealEra's reward mechanism, designed to reinforce the positive habit of reducing food waste. Every time you successfully save a food item from being thrown away, you are rewarded with points. This simple yet effective system provides tangible feedback for your efforts, making every meal saved feel like a victory. As your points accumulate, your score grows, directly boosting your standing on the public leaderboard. This gamified approach provides continuous motivation, encouraging you to remain proactive in managing your food inventory and making a measurable impact on both your wallet and the environment. </p>
+            <a href="ep.html" class="learn-more-btn">Learn More &rarr;</a>
+        </div>
+
+        <div class="feature-section">
+            <h2>NGOs </h2>
+            <p>Our NGOs section allows you to connect with various non-governmental organizations across Pakistan for food donation. Easily find NGOs in your city, learn about their work, and contribute to reducing food waste by donating surplus meals. Make a positive impact on the community and the environment.</p>
+            <a href="ngos.html" class="learn-more-btn">Learn More &rarr;</a>
+        </div>
+
+    </main>
+
+    <section class="about-section">
+        <div class="about-content">
+            <h2>About MealEra</h2>
+            <p>MealEra helps you manage food and reduce waste with key features:</p>
+            <ul>
+                <li><b>Add Meal:</b> Quickly log food items and their expiry dates.</li>
+                <li><b>Your Meals (List):</b> View all tracked food, with expiry indicators.</li>
+                <li><b>Nutrition:</b> Get detailed nutritional information for various foods.</li>
+                <li><b>AI BMI & Diet Plan:</b> Calculate BMI and receive personalized diet plans.</li>
+                <li><b>Leaderboard:</b> Compete with friends and other users by earning points.</li>
+                <li><b>Earn Points:</b> Get rewarded for saving food from waste.</li>
+                <li><b>NGOs:</b> Connect with organizations for food donations.</li>
+            </ul>
+        </div>
+        <div class="contact-sidebar">
+            <h3>Contact Us</h3>
+            <p>Email: <a href="mailto:support@mealera.pk">support@mealera.pk</a></p>
+            <p>Phone: +92 3XX XXXXXXX</p>
+            <p>Address: 123 Food Street, Karachi, Pakistan</p>
+        </div>
+    </section>
+
+<footer class="footer">
+      &copy; <span id="current-year-footer">2025</span> MealEra | Designed by Hassan Ahmad Khan And Sayyeda Hadia
+  </footer>
+
+    <script src="home.js"></script>
+    <script src="navbar.js"></script>
+</body>
+</html>

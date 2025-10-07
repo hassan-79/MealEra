@@ -1,0 +1,523 @@
+/* Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Body */
+body {
+  margin: 0;
+  padding: 0;
+  background: url("BG.svg") no-repeat center center fixed;
+  background-size: cover;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed; /* hamesha back me rahe */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.5); /* yahan color + opacity set karo */
+  z-index: -1; /* content ke neeche rahe */
+}
+
+/* ===== NAYA HEADER STYLING (Aapke Green Theme ke sath) ===== */
+
+/* Google Fonts (agar pehle se nahi hai to add karein) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+.main-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    transition: background-color 0.4s ease;
+    background: rgba(31, 143, 50, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(12, 172, 73, 0.2);
+}
+
+.logo {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* --- Navigation Links (NAYA 3D HOVER EFFECT KE SATH) --- */
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 35px; /* Links ke darmiyan space */
+    margin: 0;
+}
+
+.nav-links a {
+    color: #eee;
+    text-decoration: none;
+    font-weight: 600;
+    display: block;
+    overflow: hidden; /* Zaroori hai 3D effect ke liye */
+    position: relative;
+    padding: 5px 2px;
+}
+
+.nav-links a span {
+    display: block;
+    transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+/* Hover par neeche se naya text aayega */
+.nav-links a::after {
+    content: attr(data-text); /* Link ka text yahan copy hoga */
+    position: absolute;
+    top: 100%;
+    left: 0;
+    display: block;
+    color: #f1a311; /* Aapke theme ka green color */
+    transform: translateY(0);
+    transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.nav-links a:hover span {
+    transform: translateY(-100%);
+}
+
+a{
+  text-decoration: none;
+}
+.nav-links a:hover::after {
+    transform: translateY(-100%);
+}
+
+#user-session {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#user-session a {
+    color: #f39b17;
+    text-shadow: rgb(255, 196, 0) 0px 0px 8px ;
+    text-decoration: none;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+#user-session a.cta-button, #user-session a[href="index-.html"] {
+    background: linear-gradient(to right, #26501c, #175f2f);
+    padding: 10px 25px;
+    border-radius: 50px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+#user-session a:hover { transform: translateY(-2px); }
+#user-session a[onclick="logout()"] { background-color: #c0392b; padding: 8px 15px; border-radius: 5px; }
+
+.hamburger { display: none; cursor: pointer; }
+.hamburger .line { width: 30px; height: 3px; background-color: #fff; margin: 6px 0; transition: all 0.4s ease; }
+
+@media screen and (max-width: 992px) {
+    .nav-links {
+        position: fixed; right: 0; top: 0; height: 100vh; width: 60%;
+        background: rgba(15, 49, 25, 0.95);
+        backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px);
+        flex-direction: column; align-items: center; justify-content: center;
+        gap: 50px; transform: translateX(100%);
+        transition: transform 0.5s ease-in-out;
+    }
+    .nav-links.nav-active { transform: translateX(0%); }
+    .hamburger { display: block; }
+}
+
+.hamburger.toggle .line1 { transform: rotate(-45deg) translate(-7px, 7px); }
+.hamburger.toggle .line2 { opacity: 0; }
+.hamburger.toggle .line3 { transform: rotate(45deg) translate(-7px, -7px); }
+/* Section */
+.section {
+  padding: 80px 60px;
+  text-align: center;
+  font-size: 22px;
+}
+/* Animated Heading */
+.section h2 {
+  font-size: 34px;
+  margin-bottom: 40px;
+  position: relative;
+  display: inline-block;
+  color: #ffb347;
+  text-shadow: 0 0 10px rgba(255, 179, 71, 0.7);
+}
+
+.section h2::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -8px;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, #ff7b00, #ffb347);
+  animation: underline 2s infinite linear;
+}
+
+@keyframes underline {
+  0% { transform: scaleX(0); transform-origin: left; }
+  50% { transform: scaleX(1); transform-origin: left; }
+  100% { transform: scaleX(0); transform-origin: right; }
+}
+
+/* Services grid */
+.services {
+  display: grid;
+  grid-template-columns: repeat(1, 1fr);
+  gap: 30px;
+  margin-left: 60px;
+}
+
+/* Card style - Glassmorphism */
+.card {
+  height: 220px;
+  width: 500px;
+  background: linear-gradient(135deg, #0d421b,#136328, #44ac44);
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+justify-content: center;
+align-items: center;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.15);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.card h3 {
+    margin-top: 50px;
+  margin-bottom: 12px;
+  font-size: 30px;
+  color: #ffb347;
+  text-shadow: 0 0 18px #ff7b00;
+}
+
+.card p {
+  color: #e5d3b3;
+  font-size: 20px;
+}
+
+/* Hover Tilt + Shine */
+.card:hover {
+  transform: perspective(600px) rotateX(8deg) rotateY(-8deg) scale(1.05);
+  box-shadow: 0 15px 35px rgba(255,123,0,0.4);
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  top: -100%;
+  left: -100%;
+  width: 200%;
+  height: 200%;
+/*  background: linear-gradient(120deg, transparent, rgba(53, 53, 53, 0.3), transparent);*/
+  transform: rotate(25deg);
+  transition: all 0.7s ease;
+}
+
+.card:hover::before {
+  top: 100%;
+  left: 100%;
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 22px;
+  background: #4949493f;
+  color: #328621;
+  margin-top: 50px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  font-size: 0.897em;
+}
+
+.why-section {
+      margin: 40px 20px; /* top + left spacing */
+      padding: 20px;
+      background-color: #4444445b;
+      width: 850px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+     margin-bottom: 20px;
+    }
+
+    .why-section h2 {
+      color: rgb(59, 59, 59);
+      font-family: Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+      font-weight: bold;
+      font-size: 40px;
+      margin-left: 20px; /* left margin */
+      margin-bottom: 15px;
+    }
+
+    .why-section p {
+      font-size: 16px;
+      line-height: 1.6;
+      margin-left: 20px; /* left margin */
+      margin-top: 10px;  /* top spacing */
+      max-width: 700px;  /* paragraph ko neat rakhne ke liye */
+    }
+
+/* ========== Mobile Responsive Fix ========== */
+/*@media (max-width: 1024px) {
+  header {
+    padding: 15px 30px;
+  }
+
+  nav a {
+    margin: 0 10px;
+    font-size: 16px;
+  }
+
+  .services {
+    grid-template-columns: repeat(2, 1fr); /* Tablet 
+    gap: 20px;
+  }
+
+  .section {
+    padding: 50px 20px;
+  }
+}*/
+
+@media (max-width: 768px) {
+
+header {
+        flex-direction: column;
+        text-align: center;
+        height: auto;
+        padding: 10px;
+        height: 90px;
+      }
+
+      .logo-image {
+        width: 90px;
+        height: 90px;
+        margin: 0 auto 10px auto;
+      }
+
+      .logo {
+        font-size: 22px;
+        margin-bottom: 5px;
+        position: static;
+      }
+
+      nav {
+
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      nav a {
+        margin: 5px 8px;
+        font-size: 14px;
+      }
+
+      .card {
+        width: 310px;
+        justify-content: center;
+        align-items: center;
+        height: 150px;
+        margin: 0 auto;
+      }
+      .card h3 {
+       margin-top: 20px;
+       margin-bottom: 12px;
+       font-size: 30px;
+       color: #ffb347;
+       text-shadow: 0 0 18px #ff7b00;
+}
+
+      .services {
+        grid-template-columns: 1fr;
+        margin-left: 0;
+        justify-items: center;
+      }
+
+      .text {
+      /*/  width: 90%;
+        font-size: 16px;
+        margin: 0 auto;*/
+        display: none;
+      }
+        footer {
+    width: 100%;
+  text-align: center;
+  padding: 10px;
+  background: #4949493f;
+  color: #328621;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+    /* YAHAN SE CHANGE KAREIN */
+    .why-section {
+      width: 90%; /* Section ko screen ka 90% hissa do */
+      margin-top: 80px; /* Top se thora neeche */
+      
+      /* Yeh 2 lines usay center mein kar dengi */
+      margin-left: auto;
+      margin-right: auto;
+      
+      padding: 15px; /* Mobile par thori kam padding */
+      margin-bottom: 20px;
+    }
+
+    .why-section h2 {
+      font-size: 28px; /* Mobile par heading thori choti */
+      margin-left: 0; /* Center align ke liye margin 0 */
+      text-align: center;
+    }
+
+    .why-section p {
+      font-size: 14px; /* Text thora chota */
+      margin-left: 0;
+      max-width: 100%; /* Paragraph poori width le */
+    }
+}
+
+/* Row container */
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  margin: 40px 0;
+}
+
+
+/* Text block */
+.text {
+  width: 40%;
+  font-size: 18px;
+  color: #333;
+  background: rgba(255,255,255,0.6);
+  padding: 20px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+/* CSS code waisa hi rahega */
+        .animated-gradient-text {
+            /* 1. Create a 5-color gradient background */
+            background: linear-gradient(to right, #ff7e5f, #feb47b, #86a8e7, #7f7fd5, #91eae4);
+            
+            /* 2. Make the background much wider than the element */
+            background-size: 300% auto;
+            
+            /* 3. Clip the background to the text shape */
+            -webkit-background-clip: text;
+            background-clip: text;
+            
+            /* 4. Make the text color transparent to show the background */
+            color: transparent;
+            
+            /* 5. Apply the animation */
+            animation: gradient-animation 5s ease-in-out infinite;
+        }
+
+        /* Keyframes for the animation (left to right and back) */
+        @keyframes gradient-animation {
+            0% {
+                background-position: 0% 50%; /* Start from left */
+            }
+            50% {
+                background-position: 100% 50%; /* Move to right */
+            }
+            100% {
+                background-position: 0% 50%; /* Move back to left */
+            }
+        }
+.animated-heading {
+  /* Text ko center karna aur line ki positioning */
+  text-align: center; 
+  position: relative; 
+  
+  /* Font aur spacing */
+  padding-bottom: 20px;
+  font-size: 70px;
+  font-weight: 800;
+  
+  /* Gradient ki nayi styling */
+  background: linear-gradient(270deg, #40862e, #0cac49, #0f4919, #0cac49);
+  background-size: 400% 400%; /* Background ko बड़ा किया ताकि shimmer effect kaam kare */
+
+  /* Text ko transparent karna */
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  
+  /* Shuru mein text ko chupana */
+  opacity: 0;
+
+  /* TEEN (3) ANIMATIONS EK SATH LAGANA */
+  animation: 
+    fadeIn 1.5s ease-out forwards,
+    shimmerEffect 15s ease-in-out infinite, /* Purani animation ki jagah nayi */
+    floatEffect 4s ease-in-out infinite;    /* Paani jaisa float effect */
+}
+
+/* Neeche wali line (is mein koi tabdeeli nahi) */
+.animated-heading::after {
+  content: '';
+  display: block;
+  position: absolute;
+  width: 0%;
+  height: 3px;
+  background-color: #2a854e;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: lineAnimation 3s ease-in-out infinite;
+}
+
+/* === NAYI AUR PURANI ANIMATIONS === */
+
+/* 1. Fade-in Animation (Pehle jaisi) */
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+/* 2. NAYI - Shimmer Gradient Animation */
+@keyframes shimmerEffect {
+  0%   { background-position: 0% 50%; }
+  25%  { background-position: 100% 50%; }
+  50%  { background-position: 100% 100%; }
+  75%  { background-position: 0% 100%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* 3. NAYI - Floating Effect Animation */
+@keyframes floatEffect {
+  0%   { transform: translateY(0px); }
+  50%  { transform: translateY(-8px); } /* Text 8px upar jayega */
+  100% { transform: translateY(0px); }
+}
+
+/* Line ki animation (Pehle jaisi) */
+@keyframes lineAnimation {
+  0%   { width: 0%; }
+  50%  { width: 40%; }
+  100% { width: 0%; }
+}

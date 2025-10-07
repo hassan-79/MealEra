@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI BMI & Diet Plan - MealEra</title>
+    <link rel="icon" href="LOGO.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="navbar.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .ai-bmi-section .ai-card{background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.1);padding:2.5rem;margin:2rem auto}
+        .ai-title{font-size:2rem;font-weight:700;color:#047857;margin-bottom:.5rem}
+        .ai-subtitle{color:#4b5563;margin-bottom:1.25rem}
+        .ai-form{display:grid;grid-template-columns:1fr 1fr auto;gap:1rem;align-items:end}
+        .ai-field{display:flex;flex-direction:column;gap:.5rem}
+        .ai-field label{font-weight:600;color:#374151}
+        .ai-field input{background:rgba(255,255,255,.7);border:1px solid #d1d5db;border-radius:10px;padding:12px 14px;font-size:1rem;backdrop-filter:blur(5px);color:#111827}
+        .ai-button{background:linear-gradient(to right,#26501c,#175f2f);color:#fff;border:none;border-radius:50px;padding:12px 22px;font-weight:700;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,.2);transition:transform .2s ease}
+        .ai-button:hover{transform:translateY(-2px)}
+        .ai-result{margin-top:1.25rem}
+        .ai-bmi-chip{display:inline-flex;align-items:center;gap:10px;background:#f3f4f6;border:1px solid #e5e7eb;color:#1f2937;border-radius:999px;padding:8px 14px;font-weight:600}
+        .ai-bmi-chip.ok{background:#ecfdf5;border-color:#d1fae5;color:#065f46}
+        .ai-bmi-chip.warn{background:#fff7ed;border-color:#ffedd5;color:#9a3412}
+        .ai-bmi-chip.danger{background:#fef2f2;border-color:#fee2e2;color:#991b1b}
+        .ai-loading{display:inline-flex;align-items:center;gap:10px;margin-left:12px;color:#374151}
+        .loader-dot{width:8px;height:8px;border-radius:50%;background:#047857;display:inline-block;animation:pulse 1s infinite}
+        @keyframes pulse{0%{opacity:.3;transform:scale(.9)}50%{opacity:1;transform:scale(1)}100%{opacity:.3;transform:scale(.9)}}
+        .ai-plan{margin-top:1.25rem}
+        .ai-plan h3{color:#1f2937;margin-bottom:.75rem}
+        .ai-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+        .ai-meal{background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:1rem}
+        .ai-meal h4{color:#047857;margin-bottom:.5rem}
+        .ai-meal ul{padding-left:1rem}
+        .ai-meal li{color:#374151;margin-bottom:6px}
+        .ai-note{margin-top:.75rem;color:#6b7280;font-size:.9rem}
+        .ai-req{margin-top:1.5rem;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:1rem}
+        .ai-req h3{color:#1f2937;margin-bottom:.5rem}
+        .req-groups{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+        .req-group{background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:.75rem}
+        .req-group h4{color:#047857;margin-bottom:.5rem}
+        .req-list{display:flex;flex-direction:column;gap:.5rem}
+        .req-item{display:flex;align-items:center;gap:.5rem;background:#ffffff;border:1px solid #e5e7eb;border-radius:10px;padding:.5rem .75rem}
+        .req-title{color:#065f46;font-weight:700}
+        .req-portion{color:#374151}
+        .req-cat{margin-left:auto;color:#047857;font-weight:600;font-size:.85rem}
+        @media (max-width: 992px){.req-groups{grid-template-columns:1fr}}
+        @media (max-width: 992px){.ai-form{grid-template-columns:1fr}.ai-grid{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+            if (!loggedInUser) {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+    <header class="main-header">
+        <a href="home.html" class="logo">MealEra</a>
+        <button class="nav-toggle" aria-label="Toggle navigation"><span class="hamburger"></span></button>
+        <div class="header-nav-container">
+            <nav>
+                <ul id="nav-links" class="nav-links"></ul>
+            </nav>
+            <div id="user-session"><a href="index.html" class="cta-button">Login</a></div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="ai-bmi" class="ai-bmi-section">
+            <div class="ai-card">
+                <h2 class="ai-title">AI-Powered BMI & Diet Plan</h2>
+                <p class="ai-subtitle">Enter your details to calculate BMI and get a personalized diet plan.</p>
+                <div class="ai-form">
+                    <div class="ai-field">
+                        <label for="heightCm">Height (cm)</label>
+                        <input type="number" id="heightCm" placeholder="e.g., 170" min="80" max="260" />
+                    </div>
+                    <div class="ai-field">
+                        <label for="weightKg">Weight (kg)</label>
+                        <input type="number" id="weightKg" placeholder="e.g., 65" min="20" max="350" />
+                    </div>
+                    <button id="generatePlanBtn" class="ai-button">Calculate & Generate Plan</button>
+                </div>
+                <div class="ai-result">
+                    <div class="mb-3 flex items-center gap-3">
+                        <span class="text-gray-700 font-semibold">Your Points:</span>
+                        <span id="userPoints" class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-bold">0</span>
+                    </div>
+                    <div class="ai-bmi-chip" id="bmiInfo" aria-live="polite">BMI: —</div>
+                    <div class="ai-loading" id="aiLoading" hidden>
+                        <span class="loader-dot"></span>
+                        <span>Generating your plan…</span>
+                    </div>
+                    <div class="ai-plan" id="dietPlan" hidden>
+                        <h3>Personalized Diet Plan</h3>
+                        <div class="ai-grid">
+                            <div class="ai-meal"><h4>Morning</h4><ul id="planMorning"></ul></div>
+                            <div class="ai-meal"><h4>Afternoon</h4><ul id="planAfternoon"></ul></div>
+                            <div class="ai-meal"><h4>Night</h4><ul id="planNight"></ul></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ai-req" id="aiRequirements" hidden>
+                    <h3>Required items for this plan</h3>
+                    <div class="req-groups">
+                        <div class="req-group">
+                            <h4>Morning</h4>
+                            <div class="req-list" id="reqMorning"></div>
+                        </div>
+                        <div class="req-group">
+                            <h4>Afternoon</h4>
+                            <div class="req-list" id="reqAfternoon"></div>
+                        </div>
+                        <div class="req-group">
+                            <h4>Night</h4>
+                            <div class="req-list" id="reqNight"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<footer class="footer">
+      &copy; <span id="current-year-footer">2025</span> MealEra | Designed by Hassan Ahmad Khan And Sayyeda Hadia
+  </footer>
+
+    <script src="home.js"></script>
+    <script src="navbar.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-auth-compat.js"></script>
+    <script>
+// --- Firebase (anonymous auth + user doc) ---
+const firebaseConfigBMI={apiKey:"YOUR_FIREBASE_API_KEY",authDomain:"YOUR_PROJECT_ID.firebaseapp.com",projectId:"YOUR_PROJECT_ID",storageBucket:"YOUR_PROJECT_ID.appspot.com",messagingSenderId:"YOUR_SENDER_ID",appId:"YOUR_APP_ID"};
+let dbBMI=null, authBMI=null, currentUserDocRef=null, currentUid=null;
+function ensureFirebase(){ if(!firebase.apps.length){ firebase.initializeApp(firebaseConfigBMI); } dbBMI=firebase.firestore(); authBMI=firebase.auth(); }
+async function initUserDoc(){
+  try{
+    ensureFirebase();
+    if(!authBMI.currentUser){ await authBMI.signInAnonymously(); }
+    currentUid=authBMI.currentUser.uid;
+    currentUserDocRef=dbBMI.collection('users').doc(currentUid);
+    const snap=await currentUserDocRef.get();
+    if(!snap.exists){ await currentUserDocRef.set({ points:0, eatenMeals:[] }); }
+    currentUserDocRef.onSnapshot(s=>{ const pts=(s.exists && typeof s.data().points==='number')? s.data().points : 0; const el=document.getElementById('userPoints'); if(el) el.textContent=pts; });
+  }catch(err){
+    console.warn('Points will be disabled (Firebase not configured or auth disabled).', err);
+    currentUserDocRef=null;
+  }
+}
+function calculateBmi(heightCm, weightKg){const m=heightCm/100;if(!m||!weightKg)return null;const b=weightKg/(m*m);return Math.round(b*10)/10}
+function bmiCategory(b){if(b===null)return null; if(b<18.5)return{key:'Underweight',cls:'warn'}; if(b<25)return{key:'Normal',cls:'ok'}; if(b<30)return{key:'Overweight',cls:'warn'}; return{key:'Obese',cls:'danger'}}
+async function generateDietPlanGemini({bmi,heightCm,weightKg}){const apiKey='YOUR_GEMINI_API_KEY'; if(!apiKey||apiKey==='YOUR_GEMINI_API_KEY')throw new Error('Missing Gemini API key'); const prompt=`You are a certified nutritionist. Create a concise, culturally relevant Pakistani diet plan for a person with:\n- Height: ${heightCm} cm\n- Weight: ${weightKg} kg\n- BMI: ${bmi}\n\nOutput strictly in JSON with keys: morning, afternoon, night. Each key should be an array of 3 short bullet items.`; const body={contents:[{parts:[{text:prompt}]}]}; const resp=await fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key='+encodeURIComponent(apiKey),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}); if(!resp.ok)throw new Error('Gemini API error'); const data=await resp.json(); const text=data?.candidates?.[0]?.content?.parts?.[0]?.text||''; let parsed; try{parsed=JSON.parse(text)}catch(e){const m=text.match(/\{[\s\S]*\}/); if(m)parsed=JSON.parse(m[0])} if(!parsed||!parsed.morning||!parsed.afternoon||!parsed.night)throw new Error('Unexpected AI format'); return parsed}
+function fallbackPlan(b){if(b<18.5){return{morning:['Paratha (small) + omelette','Unsweetened chai','Banana or dates'],afternoon:['Dal + 2 roti + salad','Yogurt (small bowl)','Seasonal fruit'],night:['Chicken karahi (lean) + 1 roti','Mixed sabzi','Warm milk (optional)']}} if(b<25){return{morning:['Multigrain roti + scrambled egg','Green tea/black coffee (no sugar)','Apple/guava'],afternoon:['Grilled chicken/fish + salad','Brown rice (small) or 1 roti','Raita (small)'],night:['Moong dal + mixed sabzi','1 roti','Fennel or ginger tea']}} if(b<30){return{morning:['Chana chaat (light oil)','Green tea (no sugar)','Seasonal fruit'],afternoon:['Grilled kebab + salad','1 roti (no ghee)','Yogurt (small)'],night:['Sabzi (light oil) + lentils','1 small roti','Warm water with lemon']}} return{morning:['Vegetable omelette (2 eggs, less oil)','Green tea','Papaya/guava'],afternoon:['Grilled fish/chicken + big salad','Skip rice, 1 small roti','Plain yogurt (small)'],night:['Moong/sabzi soup','Half roti or none','Cinnamon tea']}}
+ (function(){const h=document.getElementById('heightCm'), w=document.getElementById('weightKg'), btn=document.getElementById('generatePlanBtn'), bmiInfo=document.getElementById('bmiInfo'), loading=document.getElementById('aiLoading'), planWrap=document.getElementById('dietPlan'), m=document.getElementById('planMorning'), a=document.getElementById('planAfternoon'), n=document.getElementById('planNight'); function render(){const hv=Number(h.value), wv=Number(w.value), bmi=calculateBmi(hv,wv), cat=bmiCategory(bmi); bmiInfo.className='ai-bmi-chip'+(cat?' '+cat.cls:''); bmiInfo.textContent=bmi?`BMI: ${bmi} • ${cat.key}`:'BMI: —'} h&&h.addEventListener('input',render); w&&w.addEventListener('input',render); btn&&btn.addEventListener('click', async()=>{const hv=Number(h.value), wv=Number(w.value), bmi=calculateBmi(hv,wv); if(!bmi||hv<80||hv>260||wv<20||wv>350){alert('Please enter a valid height (80-260 cm) and weight (20-350 kg).'); return;} render(); try{ await initUserDoc(); }catch(_){} planWrap.hidden=true; loading.hidden=false; try{let plan; try{plan=await generateDietPlanGemini({bmi,heightCm:hv,weightKg:wv})}catch(e){console.warn('AI failed, using fallback', e); plan=fallbackPlan(bmi)} const fill=(ul,arr,period)=>{ul.innerHTML=''; (arr||[]).forEach((t,idx)=>{const li=document.createElement('li'); li.className='flex items-center justify-between gap-3'; const btn=document.createElement('button'); btn.className='complete-btn px-3 py-1 rounded-full text-white bg-emerald-600 hover:bg-emerald-700 text-sm'; btn.textContent='Completed'; btn.setAttribute('data-period', period); btn.setAttribute('data-item', t); btn.setAttribute('data-idx', String(idx)); const text=document.createElement('span'); text.textContent=t; li.appendChild(text); li.appendChild(btn); ul.appendChild(li);});}; fill(m,plan.morning,'Morning'); fill(a,plan.afternoon,'Afternoon'); fill(n,plan.night,'Night'); // save to list storage so it appears in list.html
+ saveDietToLocal(plan);
+ planWrap.hidden=false; renderRequirements(plan); attachCompleteHandlers();} finally{setTimeout(()=>loading.hidden=true,300)}}); })();
+
+// Save AI diet items to the existing local list used by list.html
+function saveDietToLocal(plan){
+  try{
+    const all=[...(plan.morning||[]),...(plan.afternoon||[]),...(plan.night||[])];
+    if(!all.length) return;
+    const now=Date.now();
+    const meals=JSON.parse(localStorage.getItem('meals')||'[]');
+    const existingNames=new Set(meals.map(m=> (m.foodName||'').toLowerCase()));
+    const newOnes=all
+      .filter(name=> name && !existingNames.has(String(name).toLowerCase()))
+      .map((name,idx)=>({ id: now+idx, foodName: String(name), expiryDate: 'Not Mentioned', saved: false, source: 'diet' }));
+    if(newOnes.length){ localStorage.setItem('meals', JSON.stringify([...meals, ...newOnes])); }
+  }catch(e){ console.warn('Failed to save diet to list storage', e); }
+}
+
+function attachCompleteHandlers(){
+  const container=document.getElementById('dietPlan');
+  if(!container) return;
+  container.addEventListener('click', async (e)=>{
+    const t=e.target; if(!t||!(t instanceof HTMLElement)) return; if(!t.classList.contains('complete-btn')) return;
+    // Local points (existing app) + optional Firestore points
+    const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+    if(loggedInUser){
+      const userPoints = JSON.parse(localStorage.getItem('userPoints')||'{}');
+      const entry = userPoints[loggedInUser.email] || { total: 0, history: [] };
+      entry.total += 10;
+      entry.history.push({ points: 10, timestamp: new Date().toISOString(), source: 'diet' });
+      userPoints[loggedInUser.email] = entry;
+      localStorage.setItem('userPoints', JSON.stringify(userPoints));
+    }
+    if(!currentUserDocRef){ alert('Completed! (+10 points locally). Configure Firebase to sync.'); return; }
+    t.disabled=true; t.classList.add('opacity-60');
+    const period=t.getAttribute('data-period'); const item=t.getAttribute('data-item');
+    try{
+      await currentUserDocRef.update({
+        points: firebase.firestore.FieldValue.increment(10),
+        eatenMeals: firebase.firestore.FieldValue.arrayUnion({ period, item, completedAt: firebase.firestore.FieldValue.serverTimestamp() })
+      });
+      t.textContent='Done +10'; t.classList.remove('bg-emerald-600','hover:bg-emerald-700'); t.classList.add('bg-gray-400');
+    }catch(err){ console.error(err); t.disabled=false; t.classList.remove('opacity-60'); alert('Failed to record completion.'); }
+  }, { once:false });
+}
+// Build a concise requirements list from plan text
+function extractRequirements(plan,bmi){
+  const make=(key,portion,note,cat)=>({key,portion,note,cat});
+  const catalog=[
+    { key:'Multigrain roti', portion:'1 roti', note:'prefer no ghee', cat:'Carbs' },
+    { key:'Roti', portion:'1 roti', note:'avoid ghee', cat:'Carbs' },
+    { key:'Brown rice', portion:'1/2 cup cooked', note:'skip if cutting carbs', cat:'Carbs' },
+    { key:'Rice', portion:'1/2 cup cooked', note:'white or brown', cat:'Carbs' },
+    { key:'Dal (moong/masoor)', portion:'1 cup cooked', note:'light oil', cat:'Protein' },
+    { key:'Mixed sabzi', portion:'1 cup', note:'light oil, more greens', cat:'Veg' },
+    { key:'Salad', portion:'1 bowl', note:'cucumber, tomato, onions', cat:'Veg' },
+    { key:'Yogurt/raita', portion:'1/2 cup', note:'plain, low sugar', cat:'Dairy' },
+    { key:'Eggs', portion:'2 eggs', note:'boiled/omelette less oil', cat:'Protein' },
+    { key:'Chicken (grilled/lean)', portion:'120–150 g', note:'skinless', cat:'Protein' },
+    { key:'Fish (grilled/baked)', portion:'120–150 g', note:'prefer oily fish 1–2x/wk', cat:'Protein' },
+    { key:'Kebab (grilled)', portion:'2 small', note:'drain excess oil', cat:'Protein' },
+    { key:'Fruits', portion:'1 serving', note:'apple/guava/papaya/banana', cat:'Fruit' },
+    { key:'Milk', portion:'1 cup', note:'low-fat optional', cat:'Dairy' },
+    { key:'Green tea/Chai (no sugar)', portion:'1 cup', note:'limit sugar', cat:'Beverage' },
+    { key:'Olive oil', portion:'1–2 tsp', note:'for cooking/dressing', cat:'Fat' },
+    { key:'Spices & herbs', portion:'to taste', note:'ginger, cinnamon, lemon', cat:'Flavor' }
+  ];
+  const group=(items)=>{
+    const lower=items.map(x=>x.toLowerCase()).join(' | ');
+    const picked=catalog.filter(e=> lower.includes(e.key.toLowerCase().split(' (')[0]));
+    return picked;
+  }
+  const morning=group(plan.morning||[]);
+  const afternoon=group(plan.afternoon||[]);
+  const night=group(plan.night||[]);
+  if(morning.length+afternoon.length+night.length===0){
+    // BMI-aware fallback
+    if(bmi<18.5) return { morning:[
+      {key:'Roti',portion:'2 small',note:'add tsp ghee if needed',cat:'Carbs'},
+      {key:'Eggs',portion:'2',note:'omelette or boiled',cat:'Protein'},
+      {key:'Dal',portion:'1 cup',note:'moong/masoor',cat:'Protein'},
+      {key:'Milk',portion:'1 cup',note:'optional',cat:'Dairy'}],
+      afternoon:[
+      {key:'Chicken',portion:'150 g',note:'lean cuts',cat:'Protein'},
+      {key:'Rice',portion:'1/2–1 cup',note:'or 1 roti',cat:'Carbs'},
+      {key:'Salad',portion:'1 bowl',note:'fresh',cat:'Veg'}],
+      night:[
+      {key:'Dal',portion:'1 cup',note:'light oil',cat:'Protein'},
+      {key:'Sabzi',portion:'1 cup',note:'mixed vegetables',cat:'Veg'}] };
+    if(bmi<25) return { morning:[
+      {key:'Multigrain roti',portion:'1',note:'no ghee',cat:'Carbs'},
+      {key:'Eggs',portion:'2',note:'low oil',cat:'Protein'},
+      {key:'Green tea',portion:'1 cup',note:'no sugar',cat:'Beverage'}],
+      afternoon:[
+      {key:'Chicken/Fish',portion:'120–150 g',note:'grilled',cat:'Protein'},
+      {key:'Brown rice',portion:'1/2 cup',note:'or 1 roti',cat:'Carbs'},
+      {key:'Salad',portion:'1 bowl',note:'no heavy dressing',cat:'Veg'}],
+      night:[
+      {key:'Dal',portion:'1 cup',note:'moong/masoor',cat:'Protein'},
+      {key:'Roti',portion:'1 small',note:'no ghee',cat:'Carbs'},
+      {key:'Yogurt',portion:'1/2 cup',note:'plain',cat:'Dairy'}] };
+    if(bmi<30) return { morning:[
+      {key:'Chana chaat',portion:'1 bowl',note:'light oil',cat:'Carbs/Protein'},
+      {key:'Green tea',portion:'1 cup',note:'no sugar',cat:'Beverage'}],
+      afternoon:[
+      {key:'Kebab/Chicken',portion:'100–120 g',note:'grilled',cat:'Protein'},
+      {key:'Roti',portion:'1 small',note:'no ghee',cat:'Carbs'},
+      {key:'Salad',portion:'1 bowl',note:'fresh',cat:'Veg'}],
+      night:[
+      {key:'Sabzi',portion:'1 cup',note:'light oil',cat:'Veg'},
+      {key:'Dal',portion:'3/4 cup',note:'moong preferred',cat:'Protein'}] };
+    return { morning:[
+      {key:'Omelette',portion:'2 eggs',note:'less oil',cat:'Protein'},
+      {key:'Green tea',portion:'1 cup',note:'no sugar',cat:'Beverage'}],
+      afternoon:[
+      {key:'Fish/Chicken',portion:'120 g',note:'grilled/baked',cat:'Protein'},
+      {key:'Salad',portion:'1 large bowl',note:'fiber rich',cat:'Veg'}],
+      night:[
+      {key:'Sabzi/Soup',portion:'1–2 cups',note:'low oil',cat:'Veg'}] };
+  }
+  return { morning, afternoon, night };
+}
+// Render detailed requirements list
+function renderRequirements(plan){
+  const wrap=document.getElementById('aiRequirements');
+  const mBox=document.getElementById('reqMorning');
+  const aBox=document.getElementById('reqAfternoon');
+  const nBox=document.getElementById('reqNight');
+  if(!wrap||!mBox||!aBox||!nBox) return;
+  const h=Number(document.getElementById('heightCm').value); const w=Number(document.getElementById('weightKg').value);
+  const bmi=calculateBmi(h,w);
+  const reqs=extractRequirements(plan,bmi);
+  const paint=(el,list)=>{ el.innerHTML=''; list.forEach(r=>{const row=document.createElement('div'); row.className='req-item'; row.innerHTML=`<span class="req-title">${r.key||r}</span><span class="req-portion">${r.portion?(' • '+r.portion):''} ${r.note?(' – '+r.note):''}</span><span class="req-cat">${r.cat||''}</span>`; el.appendChild(row);}); };
+  paint(mBox, reqs.morning||[]); paint(aBox, reqs.afternoon||[]); paint(nBox, reqs.night||[]);
+  wrap.hidden=false;
+}
+    </script>
+</body>
+</html>
+
+

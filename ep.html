@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EarnPoints</title>
+        <link rel="icon" href="LOGO.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="ep.css">
+    <link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+            if (!loggedInUser) {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+    
+   <header class="main-header">
+        <a href="home.html" class="logo">MealEra</a>
+        <button class="nav-toggle" aria-label="Toggle navigation">
+            <span class="hamburger"></span>
+        </button>
+        <div class="header-nav-container">
+            <nav>
+                <ul id="nav-links" class="nav-links"></ul>
+            </nav>
+            <div id="user-session">
+                <a href="index.html" class="cta-button">Login</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-content">
+        <div class="points-container">
+            <h1>Earn Points</h1>
+            <p>Save items from your list to earn points and climb the leaderboard!</p>
+            <div id="points-display">You have 0 points.</div>
+            <a href="leaderboard.html" class="leaderboard-link">View Leaderboard</a>
+        </div>
+    </div>
+
+    <script src="earn-points.js"></script>
+    <script src="navbar.js"></script>
+    <footer class="footer">
+      &copy; <span id="current-year-footer">2025</span> MealEra | Designed by Hassan Ahmad Khan And Sayyeda Hadia
+  </footer>
+</body>
+</html>

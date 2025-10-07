@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile</title>
+    <link rel="icon" href="LOGO.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="profile.css">
+    <link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+            if (!loggedInUser) {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+    <header class="main-header">
+        <a href="home.html" class="logo">MealEra</a>
+        <button class="nav-toggle" aria-label="Toggle navigation">
+            <span class="hamburger"></span>
+        </button>
+        <div class="header-nav-container">
+            <nav>
+                <ul id="nav-links" class="nav-links"></ul>
+            </nav>
+            <div id="user-session">
+                <a href="index.html" class="cta-button">Login</a>
+            </div>
+        </div>
+    </header>
+    <div class="profile-card">
+        <div class="profile-avatar">
+            <img id="profileImage" src="" alt="Profile Picture" style="width:100%; height:100%; border-radius:50%; object-fit:cover; display:none;">
+            <svg id="defaultAvatar" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 16 16" style="width:100%; height:100%; display:block;">
+              <path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6"/>
+            </svg>
+        </div>
+        <h1 id="userName">Loading...</h1>
+        
+        <div class="profile-info">
+            <p><strong>Email:</strong> <span id="userEmail">...</span></p>
+            <p><strong>Total Points:</strong> <span id="totalPoints">0</span></p>
+        </div>
+
+        <div class="edit-buttons">
+            <button class="edit-btn" id="updateNameBtn">Change Name</button>
+            <label for="profilePicInput" class="edit-btn">Change Profile Picture</label>
+            <input type="file" id="profilePicInput" accept="image/*">
+        </div>
+
+        <a href="home.html" class="back-link">Back to Home</a>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Profile specific logic (keep this)
+            const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+            if (!loggedInUser) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const userNameElement = document.getElementById('userName');
+            if (userNameElement) userNameElement.textContent = loggedInUser.name;
+            
+            const userEmailElement = document.getElementById('userEmail');
+            if (userEmailElement) userEmailElement.textContent = loggedInUser.email;
+
+            const totalPointsElement = document.getElementById('totalPoints');
+            const userPoints = JSON.parse(localStorage.getItem('userPoints')) || {};
+            const pointsData = userPoints[loggedInUser.email];
+            if (totalPointsElement) totalPointsElement.textContent = pointsData ? pointsData.total : 0;
+
+            const profileImage = document.getElementById('profileImage');
+            const defaultAvatar = document.getElementById('defaultAvatar');
+            const profilePicInput = document.getElementById('profilePicInput');
+
+            // Load existing profile picture
+            const savedProfilePic = localStorage.getItem(`profilePic_${loggedInUser.email}`);
+            if (profileImage && defaultAvatar) {
+                if (savedProfilePic) {
+                    profileImage.src = savedProfilePic;
+                    profileImage.style.display = 'block';
+                    defaultAvatar.style.display = 'none';
+                } else {
+                    profileImage.style.display = 'none';
+                    defaultAvatar.style.display = 'block';
+                }
+            }
+
+            // Handle profile picture change
+            if (profilePicInput && profileImage && defaultAvatar) {
+                profilePicInput.addEventListener('change', (event) => {
+                    const file = event.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = (e) => {
+                            const imageUrl = e.target.result;
+                            profileImage.src = imageUrl;
+                            profileImage.style.display = 'block';
+                            defaultAvatar.style.display = 'none';
+                            localStorage.setItem(`profilePic_${loggedInUser.email}`, imageUrl);
+                            alert('Profile picture updated successfully!');
+                        };
+                        reader.readAsDataURL(file);
+                    } else {
+                        alert('No file selected.');
+                    }
+                });
+            }
+
+            const updateNameBtn = document.getElementById('updateNameBtn');
+            if (updateNameBtn) {
+                updateNameBtn.addEventListener('click', () => {
+                    const newName = prompt('Enter your new name:', loggedInUser.name);
+                    if (newName && newName.trim() !== '') {
+                        loggedInUser.name = newName.trim();
+                        localStorage.setItem('loggedInUser', JSON.stringify(loggedInUser));
+                        if (userNameElement) userNameElement.textContent = loggedInUser.name;
+                        alert('Name updated successfully!');
+                    }
+                });
+            }
+        });
+    </script>
+    <script src="navbar.js"></script>
+</body>
+</html>

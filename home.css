@@ -1,0 +1,540 @@
+/* =================================
+           Global & Body Styles
+           ================================= */
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: url("BG.svg") no-repeat center center fixed;
+            background-size: cover;
+            position: relative;
+            color: #374151;
+            display: flex; /* Added for sticky footer */
+            flex-direction: column; /* Added for sticky footer */
+            min-height: 100vh; /* Added for sticky footer */
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.5);
+            z-index: -1;
+        }
+
+        /* =================================
+           1. Header
+           ================================= */
+        .main-header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 5%;
+            background: rgba(31, 143, 50, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(12, 172, 73, 0.2);
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 35px;
+            margin: 0;
+        }
+
+        .nav-links a {
+            color: #eee;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: block;
+            overflow: hidden;
+            position: relative;
+            padding: 5px 2px;
+        }
+
+        .nav-links a span {
+            display: block;
+            transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .nav-links a::after {
+            content: attr(data-text);
+            position: absolute;
+            top: 100%;
+            left: 0;
+            display: block;
+            color: #f1a311;
+            transform: translateY(0);
+            transition: transform 0.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        
+        .nav-links a.active span,
+        .nav-links a:hover span {
+            transform: translateY(-100%);
+        }
+
+        .nav-links a.active::after,
+        .nav-links a:hover::after {
+            transform: translateY(-100%);
+        }
+        
+        .nav-links a.active::after {
+             color: #ffffff;
+        }
+
+        #user-session {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+    #user-session a {
+    color: #f39b17;
+    text-shadow: rgb(255, 196, 0) 0px 0px 8px ;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+        #user-session .cta-button, #logout-btn {
+            background: linear-gradient(to right, #26501c, #175f2f);
+            padding: 10px 25px;
+            border-radius: 50px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            border: none;
+            cursor: pointer;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        #user-session a:hover, #logout-btn:hover { 
+            transform: translateY(-2px); 
+        }
+
+        .header-nav-container {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+        }
+        
+        /* =================================
+           Main Content & Container
+           ================================= */
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        /* =================================
+           2. Welcome Box (Green)
+           ================================= */
+        .welcome-section {
+            text-align: center; 
+            margin-bottom: 0rem; 
+            padding: 4rem 1rem; 
+            background: linear-gradient(130deg,#235310, #459b51, #235310); 
+            color: white; 
+            border-radius: 12px 12px 0 0;
+            box-shadow: 0 10px 20px -5px rgba(0,0,0,0.2);
+        }
+
+        .welcome-section h2 {
+            font-size: 3rem; 
+            font-weight: 800; 
+            margin-bottom: 1rem;
+        }
+
+        .welcome-section p {
+            font-size: 1.25rem; 
+            max-width: 42rem; 
+            margin: auto;
+        }
+        
+        .animated-gradient-text {
+            background: linear-gradient(to right, #ff7e5f, #feb47b, #86a8e7, #7f7fd5, #91eae4);
+            background-size: 300% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: gradient-animation 5s ease-in-out infinite;
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* =================================
+           3. Feature Boxes (White)
+           ================================= */
+        .feature-section {
+            background-color: #ffffff; 
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+        #wel-box{
+          border-radius: 0 0 12px 12px;
+        }
+
+        .feature-section:last-child {
+            margin-bottom: 0;
+        }
+
+        .feature-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #047857;
+            margin-bottom: 1rem;
+        }
+
+        .feature-section p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .learn-more-btn {
+            display: inline-block;
+            background-color: #1a9c4c;
+            color: #ffffff;
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            margin-top: 1.5rem;
+        }
+
+        .learn-more-btn:hover {
+            background-color: #27833c;
+            transform: translateY(-2px);
+        }
+
+        .welcome-buttons {
+            margin-top: 2rem;
+            text-align: left;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1rem;
+            text-decoration: none;
+            text-align: center;
+            transition: all 0.3s ease;
+            margin-right: 15px;
+            cursor: pointer;
+        }
+        
+        .btn-features {
+            background-color: #f5880b;
+            color: #ffffff;
+        }
+        
+        .btn-features:hover {
+            background-color: #e97305;
+            transform: translateY(-2px);
+        }
+        
+        .btn-about {
+            background-color: #ffffff;
+            color: #374151;
+            border: 1px solid #d1d5db;
+        }
+        
+        .btn-about:hover {
+            background-color: #f9fafb;
+            transform: translateY(-2px);
+        }
+
+        /* =================================
+           Footer
+           ================================= */
+        .footer {
+            width: 100%;
+            text-align: center;
+            padding: 1.5rem; /* Changed from 22px */
+            background-color: rgba(243, 244, 246, 0.7); /* Changed background color */
+            color: #4b5563;
+            margin-top: auto; /* This pushes the footer to the bottom */
+            border-top-left-radius: 10px;
+            border-top-right-radius: 10px;
+            font-size: 0.875rem;
+        }
+
+        .nav-toggle {
+            display: none;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .hamburger {
+            display: block;
+            position: relative;
+            width: 30px;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .hamburger::before,
+        .hamburger::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+            transition: transform 0.3s ease-in-out, top 0.3s ease-in-out;
+        }
+
+        .hamburger::before {
+            top: -8px;
+        }
+
+        .hamburger::after {
+            top: 8px;
+        }
+        
+        .nav-toggle.is-active .hamburger {
+            transform: rotate(45deg);
+        }
+
+        .nav-toggle.is-active .hamburger::before {
+            top: 0;
+            transform: rotate(90deg);
+        }
+        
+        .nav-toggle.is-active .hamburger::after {
+            top: 0;
+            transform: rotate(90deg);
+            opacity: 0;
+        }
+
+        /* =================================
+           RESPONSIVE STYLES
+           ================================= */
+        @media (max-width: 992px) {
+            .header-nav-container {
+                gap: 0; /* Reset gap for stacked layout */
+            }
+
+            .nav-toggle {
+                display: block;
+            }
+
+            .header-nav-container {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(31, 143, 50, 0.95);
+                backdrop-filter: blur(5px);
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem 0;
+                display: none;
+            }
+
+            .header-nav-container.visible {
+                display: flex;
+            }
+
+            .nav-links {
+                flex-direction: column;
+                text-align: center;
+                gap: 25px;
+            }
+
+            #user-session {
+                margin-top: 2rem;
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .welcome-section h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+
+            .welcome-section {
+                padding: 3rem 1rem;
+            }
+            
+            .feature-section {
+                padding: 2rem;
+            }
+
+            .feature-section h2 {
+                font-size: 1.8rem;
+            }
+
+            .feature-section p {
+                font-size: 1rem;
+            }
+
+            .welcome-buttons {
+                text-align: center;
+            }
+
+            .btn {
+                display: block;
+                margin-bottom: 1rem;
+                margin-right: 0;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .welcome-section h2 {
+                font-size: 2rem;
+            }
+            .welcome-section p {
+                font-size: 1.1rem;
+            }
+        }
+/* =================================
+   New About Section Styles
+   ================================= */
+.about-section {
+    background-color: #f0fff4; /* Light green background */
+    padding: 1.5rem; /* Reduced padding to make it shorter */
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    margin-top: 3rem; /* Added margin to the top */
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem; /* Reduced gap */
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.about-content {
+    flex-grow: 1;
+    flex-basis: 0; /* Allows content to shrink */
+    min-width: 250px; /* Ensures content has a minimum width */
+}
+
+.about-section h2 {
+    font-size: 1.8rem; /* Slightly reduced font size */
+    font-weight: 700;
+    color: #047857;
+    margin-bottom: 0.8rem;
+}
+
+.about-section p {
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+}
+
+.about-section ul {
+    list-style: disc;
+    margin-left: 1.2rem;
+    margin-bottom: 0.8rem;
+}
+
+.about-section li {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    color: #4b5563;
+}
+
+.contact-sidebar {
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 1.5rem; /* Increased padding */
+    width: 100%;
+    max-width: 300px; /* Increased max-width */
+    margin-left: auto; /* Pushes to the right */
+}
+
+.contact-sidebar h3 {
+    font-size: 1.3rem;
+    color: #047857;
+    margin-bottom: 0.8rem;
+}
+
+.contact-sidebar p {
+    font-size: 0.9rem;
+    line-height: 1.4;
+    color: #4b5563;
+    margin-bottom: 0.4rem;
+}
+
+.contact-sidebar a {
+    color: #047857;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.contact-sidebar a:hover {
+    text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+    .about-section {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    .contact-sidebar {
+        max-width: 100%;
+        margin-left: 0; /* Remove margin-left on smaller screens */
+    }
+}
+/* =================================
+   Footer Styles
+   ================================= */
+.footer {
+    width: 100%;
+    text-align: center;
+    padding: 1.5rem;
+    background-color: rgba(243, 244, 246, 0.7);
+    color: #4b5563;
+    margin-top: auto; /* This pushes the footer to the bottom */
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+    font-size: 0.875rem;
+}

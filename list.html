@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Meal List</title>
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="list.css">
+  <style>
+        .nav-toggle {
+            display: none;
+            cursor: pointer;
+            border: none;
+            background: transparent;
+            padding: 0;
+            width: 30px;
+            height: 30px;
+            position: relative;
+            z-index: 1001;
+        }
+
+        .hamburger {
+            display: block;
+            position: relative;
+            width: 30px;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .hamburger::before,
+        .hamburger::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: white;
+            border-radius: 3px;
+            transition: transform 0.3s ease-in-out, top 0.3s ease-in-out;
+        }
+
+        .hamburger::before {
+            top: -8px;
+        }
+
+        .hamburger::after {
+            top: 8px;
+        }
+        
+        .nav-toggle.is-active .hamburger {
+            transform: rotate(45deg);
+        }
+
+        .nav-toggle.is-active .hamburger::before {
+            top: 0;
+            transform: rotate(90deg);
+        }
+        
+        .nav-toggle.is-active .hamburger::after {
+            top: 0;
+            transform: rotate(90deg);
+            opacity: 0;
+        }
+
+/* =================================
+   RESPONSIVE STYLES (from home.css, adjusted)
+   ================================= */
+@media (max-width: 992px) {
+    .nav-toggle {
+        display: block; /* Show the hamburger menu */
+    }
+
+    .header-nav-container {
+        display: none; /* Hide the nav container by default */
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(31, 143, 50, 0.95); /* Match header background */
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+    }
+
+    .header-nav-container.visible {
+        display: flex; /* Show the nav container when toggled */
+    }
+
+    .nav-links {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+}
+  </style>
+</head>
+<body>
+    
+    <header class="main-header">
+        <a href="home.html" class="logo">MealEra</a>
+        <button class="nav-toggle" aria-label="Toggle navigation">
+            <span class="hamburger"></span>
+        </button>
+        <div class="header-nav-container">
+            <nav>
+                <ul id="nav-links" class="nav-links"></ul>
+            </nav>
+            <div id="user-session">
+                <a href="index.html" class="cta-button">Login</a>
+            </div>
+        </div>
+    </header>
+
+  <main class="container">
+    <section>
+        <div class="expiry-note">
+            <p>Note: 5 points will be deducted for each item that expires.</p>
+        </div>
+        <div class="list-split">
+          <div class="list-col">
+            <h3 class="list-heading">Diet Plan Items</h3>
+            <ul id="mealListDiet"></ul>
+          </div>
+          <div class="list-col">
+            <h3 class="list-heading">Your Added Items</h3>
+            <ul id="mealListUser"></ul>
+          </div>
+        </div>
+        <p id="emptyMessage" style="display: none;">Your food list is empty. Add some items!</p>
+    </section>
+  </main>
+
+  <script src="list.js"></script>
+  <script src="navbar.js"></script>
+  <footer class="footer">
+    &copy; <span id="current-year-footer">2025</span> MealEra | Designed by Hassan Khan & Sayyeda Hadia
+  </footer>
+</body>
+</html>

@@ -1,0 +1,204 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+        
+body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #f5f7fa, #c3cfe2);
+    margin: 0;
+}
+
+.profile-card {
+    width: 90%;
+    max-width: 400px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    padding: 40px 30px;
+    position: relative;
+    overflow: hidden;
+    border-top: 5px solid #43a047;
+}
+
+.profile-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background-color: #e9ecef;
+    margin: 0 auto 20px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 4px solid #fff;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.07);
+}
+
+.profile-avatar svg {
+    width: 60px;
+    height: 60px;
+    color: #adb5bd;
+}
+
+.profile-card h1 {
+    font-size: 26px;
+    font-weight: 600;
+    margin: 0;
+    color: #343a40;
+}
+
+.profile-info {
+    margin-top: 20px;
+    text-align: left;
+    font-size: 16px;
+    color: #495057;
+}
+
+.profile-info p {
+    margin: 12px 0;
+    border-bottom: 1px solid #e9ecef;
+    padding-bottom: 12px;
+}
+.profile-info p:last-child {
+    border-bottom: none;
+}
+
+.profile-info strong {
+    color: #343a40;
+    margin-right: 8px;
+}
+
+.edit-buttons {
+    margin-top: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.edit-btn {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, #43a047, #2e7d32);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    font-size: 16px;
+    text-align: center;
+}
+
+.edit-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+
+#profilePicInput {
+    display: none;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 10px 25px;
+    background-color: #2e7d32;
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.back-link:hover {
+    background-color: #1b5e20;
+    transform: translateY(-2px);
+}
+
+.nav-toggle {
+    display: none;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    position: relative;
+    z-index: 1001;
+}
+
+.hamburger {
+    display: block;
+    position: relative;
+    width: 30px;
+    height: 3px;
+    background: white;
+    border-radius: 3px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.hamburger::before,
+.hamburger::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: white;
+    border-radius: 3px;
+    transition: transform 0.3s ease-in-out, top 0.3s ease-in-out;
+}
+
+.hamburger::before {
+    top: -8px;
+}
+
+.hamburger::after {
+    top: 8px;
+}
+
+.nav-toggle.is-active .hamburger {
+    transform: rotate(45deg);
+}
+
+.nav-toggle.is-active .hamburger::before {
+    top: 0;
+    transform: rotate(90deg);
+}
+
+.nav-toggle.is-active .hamburger::after {
+    top: 0;
+    transform: rotate(90deg);
+    opacity: 0;
+}
+
+@media (max-width: 992px) {
+    .header-nav-container {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background: rgba(31, 143, 50, 0.95);
+        flex-direction: column;
+        align-items: center;
+        padding: 20px 0;
+    }
+
+    .header-nav-container.visible {
+        display: flex;
+    }
+    
+    .main-header .nav-toggle {
+        display: block;
+    }
+    
+    .nav-links {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+}
+

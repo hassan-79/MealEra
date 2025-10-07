@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head> 
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nutrition</title>
+  <link rel="icon" href="LOGO.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="add.css">
+  <link rel="stylesheet" href="navbar.css">
+</head>
+<body>
+    
+        <header class="main-header">
+        <a href="home.html" class="logo">MealEra</a>
+        <button class="nav-toggle" aria-label="Toggle navigation">
+            <span class="hamburger"></span>
+        </button>
+        <div class="header-nav-container">
+            <nav>
+                <ul id="nav-links" class="nav-links"></ul>
+            </nav>
+            <div id="user-session">
+                <a href="index.html" class="cta-button">Login</a>
+            </div>
+        </div>
+    </header>
+
+  <main class="container">
+    <section>
+        <div class="add-panel">
+          <h2 class="panel-title">Add Meal</h2>
+          <form id="mealForm" class="panel-form">
+            <div class="panel-row">
+              <input type="text" placeholder="Food Name" required>
+              <button type="submit">Add</button>
+            </div>
+            <div class="panel-expiry">
+              <input type="date" id="expiryDate">
+              <label class="panel-check"><input type="checkbox" id="notMentioned"> Expiry Not Mentioned</label>
+            </div>
+          </form>
+          <div class="grocery-list">
+            <h3 class="grocery-title">Quick Groceries</h3>
+            <div class="grocery-grid">
+              <label><input type="checkbox"> Atta (Flour)</label>
+              <label><input type="checkbox"> Chawal (Rice)</label>
+              <label><input type="checkbox"> Daal Moong</label>
+              <label><input type="checkbox"> Daal Masoor</label>
+              <label><input type="checkbox"> Chanay</label>
+              <label><input type="checkbox"> Chana Daal</label>
+              <label><input type="checkbox"> Maida</label>
+              <label><input type="checkbox"> Cheeni (Sugar)</label>
+              <label><input type="checkbox"> Namak (Salt)</label>
+              <label><input type="checkbox"> Mirch Powder</label>
+              <label><input type="checkbox"> Haldi</label>
+              <label><input type="checkbox"> Garam Masala</label>
+              <label><input type="checkbox"> Zeera</label>
+              <label><input type="checkbox"> Dahi (Yogurt)</label>
+              <label><input type="checkbox"> Doodh (Milk)</label>
+              <label><input type="checkbox"> Anday (Eggs)</label>
+              <label><input type="checkbox"> Chicken</label>
+              <label><input type="checkbox"> Beef</label>
+              <label><input type="checkbox"> Fish</label>
+              <label><input type="checkbox"> Sabzi Mix</label>
+              <label><input type="checkbox"> Tamatar</label>
+              <label><input type="checkbox"> Pyaz</label>
+              <label><input type="checkbox"> Aloo</label>
+              <label><input type="checkbox"> Lehsan</label>
+              <label><input type="checkbox"> Adrak</label>
+              <label><input type="checkbox"> Hari Mirch</label>
+              <label><input type="checkbox"> Tel/Ghee</label>
+              <label><input type="checkbox"> Roti/Paratha</label>
+              <label><input type="checkbox"> Fruits (Apple/Guava)</label>
+              <label><input type="checkbox"> Chai Pati (Tea)</label>
+            </div>
+          </div>
+          <div class="panel-row add-btn-margin">
+              <button type="button" id="addGroceriesBtn" class="add-button">Add Items</button>
+          </div>
+        </div>
+    </section>
+  </main>
+
+  <script src="add.js"></script>
+  <script src="navbar.js"></script>
+  <footer class="footer">
+      &copy; <span id="current-year-footer">2025</span> MealEra | Designed by Hassan Ahmad Khan And Sayyeda Hadia
+  </footer>
+</body>
+</html>

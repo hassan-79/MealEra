@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pakistan NGOs - MealEra</title>
+    <link rel="icon" href="LOGO.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="navbar.css">
+    <style>
+        .ngo-card{background:#fff;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.1);padding:2.5rem;margin:2rem auto}
+        .ngo-title{font-size:2rem;font-weight:700;color:#047857;margin-bottom:.5rem}
+        .ngo-subtitle{color:#4b5563;margin-bottom:1.25rem}
+        .ngo-list{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.25rem}
+        .ngo-item{background:#f9fafb;border:1px solid #e5e7eb;border-radius:12px;padding:1rem;transition:transform .2s ease,box-shadow .2s ease}
+        .ngo-item:hover{transform:translateY(-2px);box-shadow:0 8px 20px -5px rgba(0,0,0,.12)}
+        .ngo-item h4{color:#1f2937;margin-bottom:.25rem}
+        .ngo-meta{color:#047857;font-weight:600;margin-bottom:.5rem}
+        .ngo-desc{color:#4b5563;line-height:1.5}
+        .ngo-link{margin-top:8px}
+        .ngo-link a{color:#047857;font-weight:600;text-decoration:none}
+        .ngo-link a:hover{text-decoration:underline}
+        .ngo-divider{height:1px;background:#e5e7eb;margin:1rem 0 1.25rem}
+        .ngo-form{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+        .ngo-field{display:flex;flex-direction:column;gap:.5rem}
+        .ngo-field label{font-weight:600;color:#374151}
+        .ngo-field input,.ngo-field select,.ngo-field textarea{background:rgba(255,255,255,.7);border:1px solid #d1d5db;border-radius:10px;padding:12px 14px;font-size:1rem;backdrop-filter:blur(5px);color:#111827}
+        .ngo-field textarea{resize:vertical}
+        .ngo-button{background:linear-gradient(to right,#26501c,#175f2f);color:#fff;border:none;border-radius:50px;padding:12px 22px;font-weight:700;cursor:pointer;box-shadow:0 4px 15px rgba(0,0,0,.2);transition:transform .2s ease}
+        .ngo-button:hover{transform:translateY(-2px)}
+        .ngo-alert{margin-top:.75rem;padding:10px 14px;border-radius:10px;font-weight:600}
+        .ngo-alert.success{background:#ecfdf5;border:1px solid #d1fae5;color:#065f46}
+        .ngo-alert.error{background:#fef2f2;border:1px solid #fee2e2;color:#991b1b}
+        @media(max-width:992px){.ngo-list{grid-template-columns:1fr}.ngo-form{grid-template-columns:1fr}}
+    </style>
+</head>
+<body>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const loggedInUser = JSON.parse(localStorage.getItem('loggedInUser'));
+            if (!loggedInUser) {
+                window.location.href = 'index.html';
+            }
+        });
+    </script>
+    <header class="main-header">
+        <a href="home.html" class="logo">MealEra</a>
+        <button class="nav-toggle" aria-label="Toggle navigation"><span class="hamburger"></span></button>
+        <div class="header-nav-container">
+            <nav>
+                <ul id="nav-links" class="nav-links"></ul>
+            </nav>
+            <div id="user-session"><a href="index.html" class="cta-button">Login</a></div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="ngo-directory" class="ngo-section">
+            <div class="ngo-card">
+                <h2 class="ngo-title">Pakistan NGO Directory</h2>
+                <p class="ngo-subtitle">Discover NGOs working across Pakistan. This list updates in real-time.</p>
+                <div class="ngo-list" id="ngoList"></div>
+                <div class="ngo-divider"></div>
+                <div class="ngo-note" style="background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;padding:1rem;display:flex;gap:12px;align-items:flex-start;">
+                    <div style="width:10px;height:10px;border-radius:50%;background:#f59e0b;margin-top:6px;"></div>
+                    <div>
+                        <h3 style="margin:0 0 .25rem 0;color:#1f2937;">Want to add your NGO?</h3>
+                        <p style="margin:0;color:#4b5563;line-height:1.6;">Verification is required. Please contact us with your NGO details (name, city, short description, website) and we will review and add it if it meets our guidelines.</p>
+                        <p style="margin:.5rem 0 0 0;color:#047857;font-weight:600;">
+                            Email: <a href="mailto:support@mealera.pk" style="color:#047857;text-decoration:none;">support@mealera.pk</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+      &copy; <span id="current-year-footer">2025</span> MealEra | Designed by Hassan Ahmad Khan And Sayyeda Hadia
+  </footer>
+    <script src="home.js"></script>
+    <script src="navbar.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.13.2/firebase-firestore-compat.js"></script>
+    <script>
+// Preloaded Pakistan NGO dataset (for immediate display and one-time seeding)
+const PAK_NGO_SEED=[
+  {name:'Edhi Foundation',city:'Karachi',url:'https://edhi.org',description:'Humanitarian aid, ambulance, shelter, orphanage services across Pakistan.'},
+  {name:'Akhuwat',city:'Lahore',url:'https://akhuwat.org.pk',description:'Interest-free microfinance, education, health, and clothing bank initiatives.'},
+  {name:'Shaukat Khanum Memorial Trust',city:'Lahore',url:'https://shaukatkhanum.org.pk',description:'Cancer treatment, research, and awareness for underprivileged patients.'},
+  {name:'The Citizens Foundation (TCF)',city:'Karachi',url:'https://www.tcf.org.pk',description:'Quality education for less-privileged children via a nationwide school network.'},
+  {name:'Saylani Welfare International Trust',city:'Karachi',url:'https://www.saylaniwelfare.com',description:'Food distribution, education, IT training, and healthcare services.'},
+  {name:'Aga Khan Development Network (AKDN)',city:'Islamabad',url:'https://www.akdn.org/pakistan',description:'Health, education, culture, and economic development programs.'},
+  {name:'Alkhidmat Foundation',city:'Lahore',url:'https://alkhidmat.org',description:'Disaster management, health, orphan care, clean water, and education.'},
+  {name:'Indus Hospital & Health Network',city:'Karachi',url:'https://indushospital.org.pk',description:'Free-of-cost, high-quality healthcare through a growing hospital network.'},
+  {name:'LRBT - Layton Rahmatulla Benevolent Trust',city:'Karachi',url:'https://www.lrbt.org.pk',description:'Free eye care and blindness prevention across Pakistan.'},
+  {name:'Dar-ul-Sukun',city:'Karachi',url:'https://darulsukun.org',description:'Care and rehabilitation for persons with disabilities.'},
+  {name:'Aurat Foundation',city:'Islamabad',url:'https://af.org.pk',description:'Women’s rights, legal empowerment, and advocacy.'},
+  {name:'HANDs Pakistan',city:'Karachi',url:'https://hands.org.pk',description:'Health, education, livelihood, and disaster management.'},
+  {name:'Sungi Development Foundation',city:'Islamabad',url:'https://sungi.org',description:'Community development, governance, and disaster response.'},
+  {name:'Rozan',city:'Islamabad',url:'https://www.rozan.org',description:'Mental health and gender-based violence prevention programs.'},
+  {name:'TDEA',city:'Islamabad',url:'https://tdea.pk',description:'Citizens’ engagement, elections, and governance reforms.'},
+  {name:'Chhipa Welfare Association',city:'Karachi',url:'https://chhipa.org',description:'Ambulance, shelter, food services, and social support.'},
+  {name:'Aman Foundation',city:'Karachi',url:'https://www.theamanfoundation.org',description:'Ambulance services, vocational training, and health programs.'},
+  {name:'Aahung',city:'Karachi',url:'https://www.aahung.org',description:'Adolescent and reproductive health education and advocacy.'},
+  {name:'Depilex Smileagain Foundation',city:'Lahore',url:'https://depilexsmileagain.com',description:'Support and rehabilitation for acid attack survivors.'},
+  {name:'Pakistan Autism Foundation',city:'Karachi',url:'https://www.pakautism.org',description:'Support and awareness for individuals on the autism spectrum.'}
+];
+
+const firebaseConfig={apiKey:"YOUR_FIREBASE_API_KEY",authDomain:"YOUR_PROJECT_ID.firebaseapp.com",projectId:"YOUR_PROJECT_ID",storageBucket:"YOUR_PROJECT_ID.appspot.com",messagingSenderId:"YOUR_SENDER_ID",appId:"YOUR_APP_ID"};
+const ngoListEl=document.getElementById('ngoList');
+const ngoForm=document.getElementById('ngoForm');
+const ngoAlert=document.getElementById('ngoAlert');
+const ngoSubmitBtn=document.getElementById('ngoSubmitBtn');
+const currentUser = JSON.parse(localStorage.getItem('loggedInUser')) || null;
+const currentEmail = currentUser?.email || null;
+
+function renderNgoCard(data, id){
+  const div=document.createElement('div');
+  div.className='ngo-item';
+  const linkHtml = data.url ? `<div class="ngo-link"><a href="${data.url}" target="_blank" rel="noopener">Visit website →</a></div>` : '';
+  const canDelete = currentEmail && data.createdByEmail === currentEmail;
+  const delBtn = canDelete ? `<button class="ngo-del" data-id="${id}">Delete</button>` : '';
+  div.innerHTML=`<h4>${data.name}</h4><div class="ngo-meta">${data.city||'—'}</div><div class="ngo-desc">${data.description||''}</div>${linkHtml}${delBtn}`;
+  return div
+}
+function renderListFromArray(arr){ngoListEl.innerHTML=''; arr.forEach(item=>ngoListEl.appendChild(renderNgoCard(item, '')))}
+function showAlert(msg,type){ngoAlert.textContent=msg; ngoAlert.className='ngo-alert '+(type==='success'?'success':'error'); ngoAlert.hidden=false; setTimeout(()=>ngoAlert.hidden=true,3000)}
+function disableSubmit(state){ngoSubmitBtn.disabled=state; ngoSubmitBtn.style.opacity=state?'0.7':'1'}
+
+const isConfigMissing=!firebaseConfig.projectId||firebaseConfig.projectId.includes('YOUR_PROJECT_ID');
+if(isConfigMissing){
+  // Show local dataset only
+  const LOCAL_CUSTOM_NGOS = [];
+  const repaint = ()=>{
+    ngoListEl.innerHTML='';
+    // Custom first, then seed
+    LOCAL_CUSTOM_NGOS.forEach(item=> ngoListEl.appendChild(renderNgoCard(item, '')));
+    PAK_NGO_SEED.forEach(item=> ngoListEl.appendChild(renderNgoCard(item, '')));
+  };
+  repaint();
+
+  // Allow local add so user sees their NGO even without Firebase
+  ngoForm && ngoForm.addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const name=document.getElementById('ngoName').value.trim();
+    const city=document.getElementById('ngoCity').value.trim();
+    const description=document.getElementById('ngoDesc').value.trim();
+    if(!name||!city||!description){showAlert('Please complete all fields.','error'); return;}
+    LOCAL_CUSTOM_NGOS.unshift({ name, city, description, createdByEmail: currentEmail || 'guest' });
+    ngoForm.reset();
+    repaint();
+    showAlert('NGO added (local only). Configure Firebase to save.', 'success');
+  });
+}else{
+  try{
+    firebase.initializeApp(firebaseConfig);
+    const db=firebase.firestore();
+
+    // Seed once if empty
+    (async function seedIfEmpty(){
+      try{
+        const snap=await db.collection('ngos').limit(1).get();
+        if(snap.empty){
+          const batch=db.batch();
+          PAK_NGO_SEED.forEach(item=>{const ref=db.collection('ngos').doc(); batch.set(ref,{...item,createdAt: firebase.firestore.FieldValue.serverTimestamp()});});
+          await batch.commit();
+        }
+      }catch(e){}
+    })();
+
+    // Realtime
+    db.collection('ngos').orderBy('createdAt','desc').onSnapshot((snap)=>{
+      ngoListEl.innerHTML='';
+      if(snap.empty){renderListFromArray(PAK_NGO_SEED); return;}
+      snap.forEach(doc=>ngoListEl.appendChild(renderNgoCard(doc.data(), doc.id)));
+    },(err)=>console.error(err));
+
+    // Submit
+    ngoForm&&ngoForm.addEventListener('submit', async(e)=>{
+      e.preventDefault();
+      const name=document.getElementById('ngoName').value.trim();
+      const city=document.getElementById('ngoCity').value.trim();
+      const description=document.getElementById('ngoDesc').value.trim();
+      if(!name||!city||!description){showAlert('Please complete all fields.','error'); return;}
+      if(!currentEmail){ showAlert('Please login to register an NGO.','error'); return; }
+      try{disableSubmit(true); await db.collection('ngos').add({name,city,description,createdAt: firebase.firestore.FieldValue.serverTimestamp(), createdByEmail: currentEmail}); ngoForm.reset(); showAlert('NGO registered successfully!','success');}
+      catch(err){console.error(err); showAlert('Failed to register NGO. Please try again.','error');}
+      finally{disableSubmit(false);}
+    });
+
+    // Delegated delete handler: only creator can delete
+    ngoListEl.addEventListener('click', async (e)=>{
+      const t = e.target;
+      if(!t || !t.classList.contains('ngo-del')) return;
+      const id = t.getAttribute('data-id');
+      if(!id) return;
+      try{
+        const docRef = db.collection('ngos').doc(id);
+        const snap = await docRef.get();
+        const data = snap.data();
+        if(!currentEmail || !data || data.createdByEmail !== currentEmail){
+          showAlert('Only the creator can delete this NGO.','error');
+          return;
+        }
+        if(confirm('Delete this NGO?')){
+          await docRef.delete();
+          showAlert('NGO deleted.','success');
+        }
+      }catch(err){ console.error(err); showAlert('Delete failed.','error'); }
+    });
+
+  }catch(e){
+    renderListFromArray(PAK_NGO_SEED);
+  }
+}
+    </script>
+</body>
+</html>
+
+
